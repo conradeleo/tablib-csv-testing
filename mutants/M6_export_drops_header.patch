@@ -1,0 +1,13 @@
+diff --git a/src/tablib/formats/_csv.py b/src/tablib/formats/_csv.py
+index e57e1d9..19a81c7 100644
+--- a/src/tablib/formats/_csv.py
++++ b/src/tablib/formats/_csv.py
+@@ -22,7 +22,7 @@ class CSVFormat:
+ 
+         _csv = csv.writer(stream, **kwargs)
+ 
+-        for row in dataset._package(dicts=False):
++        for row in dataset._package(dicts=False)[1:]:
+             _csv.writerow(row)
+ 
+         stream.seek(0)

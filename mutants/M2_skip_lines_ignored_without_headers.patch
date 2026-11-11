@@ -1,0 +1,13 @@
+diff --git a/src/tablib/formats/_csv.py b/src/tablib/formats/_csv.py
+index e57e1d9..f5807f3 100644
+--- a/src/tablib/formats/_csv.py
++++ b/src/tablib/formats/_csv.py
+@@ -44,7 +44,7 @@ class CSVFormat:
+ 
+         rows = csv.reader(in_stream, **kwargs)
+         for i, row in enumerate(rows):
+-            if i < skip_lines:
++            if i < skip_lines and headers:
+                 continue
+             if i == skip_lines and headers:
+                 dset.headers = row

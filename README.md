@@ -1,0 +1,79 @@
+# Final Project — 強化 Tablib 的 CSV 匯入與匯出測試
+
+軟體測試期末專題｜**Category 1 — Open Source Testing Contribution**｜組別 3
+
+| 組員 | 學號 |
+|---|---|
+| 陳宥翔 | 314551089 |
+| 陳宥丞 | 315551160 |
+| 陳重光 | 314552022 |
+
+受測專案：[jazzband/tablib](https://github.com/jazzband/tablib)，基準 commit **`b6a75dc`**（`ci: require approval for Jazzband uploads (#718)`）
+受測單元：`src/tablib/formats/_csv.py`（`CSVFormat.import_set` / `export_set` / `export_stream_set`）
+
+## 一句話目標
+
+CSV「讀得進來」不等於「讀對了」。我們用**有明確權威來源的 oracle** 檢查匯入後的欄名與資料，以及「匯出再讀回」是否不變，並用**刻意植入錯誤（seeded faults）**量化補測前後能抓到的錯誤數。
+
+## 目前量測結果（Week 10，2026-11-11）
+
+| 指標 | 補測前（upstream 原有 19 個 CSV 測試） | 補測後（+ 本專題測試） |
+|---|---|---|
+| `_csv.py` branch coverage | **100 %** | 100 % |
+| 植入錯誤被抓到 | **3 / 8** | **7 / 8**（剩下 1 個是 equivalent mutant） |
+| 測試數 | 19 | 19 + 136 |
+
+> 重點：覆蓋率早已 100 %，但「`headers=False` 會吃掉第一筆資料」這種錯誤原本完全抓不到。覆蓋率只證明程式碼被執行過，不證明結果被檢查過——這就是本專題要補的洞。詳見 [`results/`](results/) 與 [`docs/findings.md`](docs/findings.md)。
+
+## 文件導覽
+
+| 文件 | 內容 | 對應評分項目 |
+|---|---|---|
+| [`docs/execution_plan.md`](docs/execution_plan.md) | 第 9–16 週執行計畫、分工、Issue/PR 流程、每週進度報告 | Project Execution & Collaboration 18 % |
+| [`docs/test_strategy.md`](docs/test_strategy.md) | **Test Strategy Document**：等價類劃分、邊界值、風險評估、測試案例設計 | Report（Test Strategy 必備章節） |
+| [`docs/oracles.md`](docs/oracles.md) | 四種 oracle（spec / round-trip / differential / metamorphic）與其權威來源 | Technical Depth 25 % |
+| [`docs/tools.md`](docs/tools.md) | 工具選擇與用途：tox、pytest、pytest-cov、Hypothesis、seeded faults、mutmut、GitHub Actions | Technical Depth 25 % |
+| [`docs/findings.md`](docs/findings.md) | 基準測試觀察、已發現的行為疑點、與 upstream 現有 PR 的關係 | Impact & Challenge 10 % |
+| [`progress/`](progress/) | 每週進度報告（Week 9–15） | Progress Report |
+
+## 目錄結構
+
+```
+final_project/
+├── README.md
+├── requirements.txt          # pytest, pytest-cov, hypothesis
+├── docs/                     # 計畫與策略文件
+├── tests/
+│   ├── test_csv_matrix.py    # 25 個案例 × 4 種 oracle（可直接移植到 upstream）
+│   ├── test_csv_properties.py# Hypothesis 隨機表格 round-trip（僅留在本 repo）
+│   └── conftest.py
+├── mutants/                  # M1–M8 植入錯誤 patch（實驗分支用）
+├── scripts/
+│   ├── setup.sh              # clone tablib@b6a75dc + venv
+│   ├── run_baseline.sh       # upstream 全套測試 + CSV branch coverage
+│   └── run_mutants.sh        # 每個 mutant：原測試 vs 原測試+我們的測試
+├── results/                  # 每次執行的輸出（commit 進來當證據）
+├── progress/                 # 週報
+└── work/                     # (gitignored) tablib checkout 與 venv
+```
+
+## 如何重現
+
+```bash
+cd final_project
+./scripts/setup.sh            # 下載 tablib 並固定在 b6a75dc
+. work/venv/bin/activate
+./scripts/run_baseline.sh     # → results/baseline_<date>.txt
+python -m pytest tests        # 我們的測試（對未修改的 tablib 應全綠）
+./scripts/run_mutants.sh      # → results/mutation_<date>.md
+```
+
+CI：`.github/workflows/final_project.yml` 在每次 push / PR 時於 Python 3.11 與 3.13 上跑上述三個步驟，並把 `results/` 上傳成 artifact。
+
+## 交付物對照（評分標準 Required Deliverables）
+
+- [x] GitHub Repository：本資料夾（程式、測試、文件、結果）
+- [ ] Project Management Evidence：Issues / PR / 每位組員 commit（流程見 `docs/execution_plan.md` §4）
+- [ ] Final Report（含 Test Strategy Document 章節，草稿源自 `docs/test_strategy.md`）
+- [ ] Upstream PR 到 jazzband/tablib（Week 14）
+- [ ] Demo（Week 16）

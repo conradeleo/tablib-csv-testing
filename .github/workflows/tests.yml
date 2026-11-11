@@ -1,0 +1,39 @@
+name: final-project
+
+on:
+  push:
+    paths: ["final_project/**", ".github/workflows/final_project.yml"]
+  pull_request:
+    paths: ["final_project/**", ".github/workflows/final_project.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: final_project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Set up tablib @ b6a75dc
+        run: ./scripts/setup.sh
+      - name: Baseline (upstream suite + CSV coverage)
+        run: ./scripts/run_baseline.sh
+      - name: Our tests on unmodified tablib
+        run: . work/venv/bin/activate && python -m pytest -q tests
+      - name: Seeded-fault comparison
+        run: ./scripts/run_mutants.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-py${{ matrix.python-version }}
+          path: final_project/results/
