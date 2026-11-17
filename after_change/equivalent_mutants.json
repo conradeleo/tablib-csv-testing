@@ -1,0 +1,11 @@
+[
+ {"function": "CSVFormat.import_set", "diff": "-        header_row = []\n+        header_row = None",
+  "reason": "header_row is only used for truthiness (`if header_row:`) and inside that branch; [] and None are both falsy.",
+  "reviewed": "after-change pr647, 2026-11-17"},
+ {"function": "CSVFormat.import_set", "diff": "-        width = 0\n+        width = 1",
+  "reason": "width is used only to pad a non-empty header (len >= 1) or data rows (each non-empty, len >= 1), so the running max is >= 1 whenever it is read.",
+  "reviewed": "after-change pr647, 2026-11-17"},
+ {"function": "CSVFormat.import_set", "diff": "-        if len(row) < width:\n+        if len(row) <= width:",
+  "reason": "[''] * 0 is empty; padding a row that is already full width changes nothing (completeness reviewer, pr647).",
+  "reviewed": "after-change pr647, 2026-11-17"}
+]

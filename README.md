@@ -34,6 +34,7 @@ CSV「讀得進來」不等於「讀對了」。我們用**有明確權威來源
 | [`docs/oracles.md`](docs/oracles.md) | 四種 oracle（spec / round-trip / differential / metamorphic）與其權威來源 | Technical Depth 25 % |
 | [`docs/tools.md`](docs/tools.md) | 工具選擇與用途：tox、pytest、pytest-cov、Hypothesis、seeded faults、mutmut、GitHub Actions | Technical Depth 25 % |
 | [`docs/findings.md`](docs/findings.md) | 基準測試觀察、已發現的行為疑點、與 upstream 現有 PR 的關係 | Impact & Challenge 10 % |
+| [`docs/after_change_flow.md`](docs/after_change_flow.md) | **After-change flow**：Review（3 reviewers + verifier）→ Fix（單一 editor）→ E2E（真實 CSV 語料 + 真實應用），四種狀態 pass/fail/preexisting/not_run | Technical Depth、Impact |
 | [`progress/`](progress/) | 每週進度報告（Week 9–15） | Progress Report |
 
 ## 目錄結構
@@ -44,10 +45,11 @@ final_project/
 ├── requirements.txt          # pytest, pytest-cov, hypothesis
 ├── docs/                     # 計畫與策略文件
 ├── tests/
-│   ├── test_csv_matrix.py    # 25 個案例 × 4 種 oracle（可直接移植到 upstream）
+│   ├── test_csv_matrix.py    # 32 個案例 × 4 種 oracle（可直接移植到 upstream）
 │   ├── test_csv_properties.py# Hypothesis 隨機表格 round-trip（僅留在本 repo）
 │   └── conftest.py
 ├── mutants/                  # M1–M8 植入錯誤 patch（實驗分支用）
+├── after_change/             # Review → Fix → E2E 流程（ac.py、E2E 語料設定、finding schema）
 ├── scripts/
 │   ├── setup.sh              # clone tablib@b6a75dc + venv
 │   ├── run_baseline.sh       # upstream 全套測試 + CSV branch coverage
@@ -67,6 +69,17 @@ cd final_project
 python -m pytest tests        # 我們的測試（對未修改的 tablib 應全綠）
 ./scripts/run_mutants.sh      # → results/mutation_<date>.md
 ```
+
+### 對任一變更執行 after-change flow
+
+```bash
+cd final_project
+./after_change/setup_tools.sh && . work/venv-tools/bin/activate   # 工具環境（不含 tablib）
+python after_change/ac.py all --label pr647 --head pull/647/merge  # machine-only：evidence→verify→check→E2E→report
+# 含 LLM reviewers / verifier / fixer：在 Claude Code 中執行 /after-change pull/647/merge pr647
+```
+
+結果在 `results/after_change/<label>/report.md`。已執行：[PR #647](results/after_change/pr647/report.md)（READY，找到並修正 1 個 bug、1 個待維護者決定）、[植入錯誤 M1](results/after_change/m1/report.md)（BLOCKED）。
 
 CI：`.github/workflows/final_project.yml` 在每次 push / PR 時於 Python 3.11 與 3.13 上跑上述三個步驟，並把 `results/` 上傳成 artifact。
 

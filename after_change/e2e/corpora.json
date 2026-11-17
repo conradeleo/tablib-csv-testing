@@ -1,0 +1,49 @@
+{
+  "_comment": "Real-world CSV corpora for the E2E stage. Every corpus is pinned to a commit so base and head see byte-identical inputs.",
+  "csv_spectrum": {
+    "url": "https://github.com/maxogden/csv-spectrum",
+    "commit": "d30e80f8b99d2eecb3778f1d7b9ed1cb425502ec",
+    "license": "BSD-2-Clause",
+    "paths": [
+      ".gitattributes",
+      "csvs",
+      "json"
+    ],
+    "skip": {
+      "location_coordinates": "corpus defect: expected JSON is a single object and its phone number (1234567890) differs from the CSV (2095257564)"
+    }
+  },
+  "pollock": {
+    "url": "https://github.com/HPI-Information-Systems/Pollock",
+    "commit": "bd2a646f4cf55d2bd4e76df511c9c9f675ae7bcc",
+    "license": "MIT",
+    "paper": "Vitagliano et al., Pollock: A Data Loading Benchmark, PVLDB 16(8), 2023",
+    "minimal": [
+      "source",
+      "file_no_header",
+      "file_header_only",
+      "file_one_data_row",
+      "file_no_payload",
+      "file_preamble",
+      "file_no_trailing_newline",
+      "file_double_trailing_newline",
+      "file_record_delimiter_0xA",
+      "file_record_delimiter_0xD",
+      "file_field_delimiter_0x3B",
+      "file_field_delimiter_0x9",
+      "file_field_delimiter_0x2C_0x20",
+      "file_quotation_char_0x27",
+      "file_escape_char_0x5C",
+      "file_header_multirow_2",
+      "file_multitable_same",
+      "row_less_sep_row0_col1",
+      "row_less_sep_row5_col8",
+      "row_more_sep_row0_col1",
+      "row_more_sep_row5_col1",
+      "row_more_sep_row5_col8",
+      "row_extra_quote1_col3",
+      "row_field_delimiter_5_0x20"
+    ],
+    "full_regex": "^(file_.*|row_(less|more)_sep_row(0|1|5|10|20|40)_col(1|4|8)|row_extra_quote(1|5|20)_col(0|4|8)|row_field_delimiter_(0|5|20)_0x20)$"
+  }
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "COR-1",
+  "verdict": "stands",
+  "reason": "Trace holds: blank header row -> header_row = [], width 2 from data, headers ['', ''] kept by the setter; base turns [] into None. PR intent (#226, wider rows) does not cover a blank header row."
+ },
+ {
+  "id": "COR-2",
+  "verdict": "stands",
+  "reason": "Trace holds: 'H\\nA,B,C' -> headers ['H','',''], dict(zip()) loses B. Whether duplicate '' headers are a defect is a judgement call (tablib does not document unique headers); left standing for verify and the maintainer."
+ },
+ {
+  "id": "COR-3",
+  "verdict": "refuted",
+  "reason": "Duplicate of CMP-1, which covers the same failing check with an executable repro plus the oracle and findings.md updates."
+ },
+ {
+  "id": "CMP-1",
+  "verdict": "stands",
+  "reason": "Repro holds on head (width 3, headers ['a','b',''], O2 round-trip, headers=False shorter-first-row padded); raises InvalidDimensions on base. Matches the PR's own tests and docs/oracles.md."
+ },
+ {
+  "id": "CMP-2",
+  "verdict": "stands",
+  "reason": "Both parts traced on head; skipped rows are excluded from the width. Real coverage gap in the skip x wider-row pairwise cell; kills a variant that counts skipped rows."
+ },
+ {
+  "id": "CMP-3",
+  "verdict": "stands",
+  "reason": "Mutant default=1 is not equivalent: blank header row with no data gives headers [''] / width 1 instead of None / 0. Repro expects None, consistent with COR-1."
+ },
+ {
+  "id": "CMP-4",
+  "verdict": "refuted",
+  "reason": "Duplicate of COR-1 and its repro is wrong: it asserts head's ['', ''] output, i.e. pins the regression COR-1 shows, and would fail once COR-1 is fixed."
+ },
+ {
+  "id": "REF-1",
+  "verdict": "stands",
+  "reason": "Accurate: the guard only prevents a no-op and row + [...] allocates per short row; extend in place is safe. Low severity, no behaviour change."
+ },
+ {
+  "id": "REF-2",
+  "verdict": "stands",
+  "reason": "Accurate: buffering is unavoidable, but the separate max() scan can be folded into the first loop. Minor."
+ },
+ {
+  "id": "REF-3",
+  "verdict": "refuted",
+  "reason": "Behaviour change is intended and stated in the PR (comment + new upstream tests). HISTORY.md stopped at 3.9.0 ('See GitHub Releases') and does document ragged CSV import (#226), so the evidence is wrong."
+ }
+]

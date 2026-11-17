@@ -101,9 +101,55 @@ CASES = [
     ("C25-single-cell-header-only",
      "x\n", {},
      ["x"], []),
+    # Added by the after-change review of PR #647 (CMP-3, COR-1): a blank
+    # line in the header position means "no headers", with or without data.
+    ("C30-blank-header-line-only",
+     "\n", {},
+     None, []),
+    ("C31-blank-header-line-after-skip",
+     "junk\n\n", {"skip_lines": 1},
+     None, []),
+    ("C32-blank-header-line-with-data",
+     "\na,b\n1,2\n", {},
+     None, [("a", "b"), ("1", "2")]),
 ]
 
 IDS = [c[0] for c in CASES]
+
+
+def _rejects_wider_rows():
+    try:
+        tablib.import_set("a\n1,2\n", format="csv")
+    except InvalidDimensions:
+        return True
+    return False
+
+
+# Rows wider than the header: master raises InvalidDimensions; PR #647 pads
+# everything to the widest row. Both are specified below and the suite picks
+# the behaviour the tablib under test implements, so it stays valid on both.
+WIDER_ROWS_PADDED = not _rejects_wider_rows()
+requires_widest_row = pytest.mark.skipif(
+    not WIDER_ROWS_PADDED, reason="tablib rejects rows wider than the header (pre-#647)")
+requires_wider_rejected = pytest.mark.skipif(
+    WIDER_ROWS_PADDED, reason="tablib pads rows wider than the header (#647)")
+
+WIDEST_CASES = [
+    # From the after-change review of PR #647 (CMP-1, CMP-2).
+    ("C26-row-wider-than-header",
+     "a,b\n1,2,3\n", {},
+     ["a", "b", ""], [("1", "2", "3")]),
+    ("C27-no-header-first-row-shorter",
+     "1\n2,3\n", {"headers": False},
+     None, [("1", ""), ("2", "3")]),
+    ("C28-skip-then-wider-row",
+     "x,x,x,x,x\na,b\n1,2,3\n4\n", {"skip_lines": 1},
+     ["a", "b", ""], [("1", "2", "3"), ("4", "", "")]),
+    ("C29-skip-no-header-wider-later",
+     "j,j,j,j\n\n1\n2,3\n", {"skip_lines": 2, "headers": False},
+     None, [("1", ""), ("2", "3")]),
+]
+WIDEST_IDS = [c[0] for c in WIDEST_CASES]
 
 
 def _import(text, **kwargs):
@@ -123,6 +169,13 @@ def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
     assert [tuple(r) for r in dset] == exp_rows
 
 
+@requires_widest_row
+@pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                         [c[1:] for c in WIDEST_CASES], ids=WIDEST_IDS)
+def test_o1_widest_row_matches_spec(text, kwargs, exp_headers, exp_rows):
+    test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows)
+
+
 # ---------------------------------------------------------- O2 round trip
 @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
                          [c[1:] for c in CASES], ids=IDS)
@@ -135,20 +188,31 @@ def test_o2_export_then_reimport_is_stable(text, kwargs, exp_headers, exp_rows):
     assert _table(second) == _table(first)
 
 
+@requires_widest_row
+@pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                         [c[1:] for c in WIDEST_CASES], ids=WIDEST_IDS)
+def test_o2_widest_row_roundtrip(text, kwargs, exp_headers, exp_rows):
+    test_o2_export_then_reimport_is_stable(text, kwargs, exp_headers, exp_rows)
+
+
 # -------------------------------------------------------- O3 differential
 def reference_import(text, headers=True, skip_lines=0, delimiter=","):
     """Independent re-statement of the documented behaviour, on stdlib csv.
 
-    Rules (from tablib docs + existing tests): skip `skip_lines` physical
-    records, optionally take the next one as headers, drop empty records,
-    pad short rows with '' up to the table width.
+    Rules (from tablib docs + existing tests + PR #647): skip `skip_lines`
+    CSV records, optionally take the next one as headers (a blank one means
+    no headers), drop empty records, pad every row - and the header - with ''
+    up to the widest row. On master the widest row is never wider than the
+    header or first row (wider input raises), so one rule covers both.
     """
     records = list(csv.reader(io.StringIO(text), delimiter=delimiter))
     records = records[skip_lines:]
-    hdr = records.pop(0) if headers and records else None
+    hdr = (records.pop(0) or None) if headers and records else None
     rows = [r for r in records if r]
-    width = len(hdr) if hdr else (len(rows[0]) if rows else 0)
+    width = max([len(hdr or [])] + [len(r) for r in rows])
     rows = [tuple(r + [""] * (width - len(r))) for r in rows]
+    if hdr:
+        hdr = hdr + [""] * (width - len(hdr))
     return hdr, rows
 
 
@@ -156,6 +220,13 @@ def reference_import(text, headers=True, skip_lines=0, delimiter=","):
                          [c[1:] for c in CASES], ids=IDS)
 def test_o3_agrees_with_reference_parser(text, kwargs, exp_headers, exp_rows):
     assert _table(_import(text, **kwargs)) == reference_import(text, **kwargs)
+
+
+@requires_widest_row
+@pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                         [c[1:] for c in WIDEST_CASES], ids=WIDEST_IDS)
+def test_o3_widest_row_agrees_with_reference(text, kwargs, exp_headers, exp_rows):
+    test_o3_agrees_with_reference_parser(text, kwargs, exp_headers, exp_rows)
 
 
 # --------------------------------------------------------- O4 metamorphic
@@ -177,6 +248,9 @@ def test_o4_headers_false_keeps_header_as_first_row(text):
     without = _import(text, headers=False)
     assert without.headers is None
     rows = [tuple(r) for r in without]
+    if with_hdr.headers is None:  # blank header line: nothing to move
+        assert rows == [tuple(r) for r in with_hdr]
+        return
     if not rows:
         return
     # Header row becomes data row 0 (padding may widen it); data follows.
@@ -190,10 +264,17 @@ def test_o4_line_ending_does_not_change_table(eol):
     assert _table(_import(text)) == (["a", "b"], [("1", "2"), ("3", "4")])
 
 
-# ------------------------------------------------- characterization only
-# Documents current behaviour; NOT proposed upstream because open PR #647
-# ("Normalize ragged CSV to the widest row") intends to change it.
+# ---------------------------------------- behaviour that depends on #647
 @pytest.mark.characterization
-def test_longer_row_than_header_is_rejected_today():
+@requires_wider_rejected
+def test_longer_row_than_header_is_rejected_before_647():
     with pytest.raises(InvalidDimensions):
         _import("a,b\n1,2,3\n")
+
+
+@requires_widest_row
+@pytest.mark.xfail(strict=True, reason="COR-2: padded headers are all '' so "
+                   "Dataset.dict keeps only one of them; deferred to the #647 maintainers")
+def test_padded_headers_keep_every_value_in_dict():
+    row = _import("H\nA,B,C\n").dict[0]
+    assert sorted(row.values()) == ["A", "B", "C"]

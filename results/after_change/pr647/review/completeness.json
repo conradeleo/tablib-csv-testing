@@ -1,0 +1,62 @@
+[
+ {
+  "id": "CMP-1",
+  "reviewer": "completeness",
+  "category": "completeness",
+  "severity": "high",
+  "file": "final_project/tests/test_csv_matrix.py",
+  "line": 197,
+  "claim": "The PR deliberately changes how a row longer than the header is handled (base raised InvalidDimensions, head pads it), so our characterization test test_longer_row_than_header_is_rejected_today now fails, and our matrix has no case for the 'row length w+1' boundary from test_strategy.md. The O3 reference_import oracle also still computes width as len(header) or len(first row), not the widest row.",
+  "evidence": "evidence.md: 'ours::test_csv_matrix::test_longer_row_than_header_is_rejected_today | True | False | fail'. test_strategy.md BVA row 'w-2, w-1, w, w+1 | C08, C07, C01, characterization' means w+1 is pinned only by the characterization test, which the PR invalidates. In reference_import: `width = len(hdr) if hdr else (len(rows[0]) if rows else 0)`. It would yield ragged tuples for any wider-row CASE, so O3 cannot serve as an oracle for the new behaviour. findings.md Q2 ('headers=False and the first row shorter -> InvalidDimensions, asymmetric; open PR #647') and the #647 row in the PR table are also out of date. Required updates: (1) delete or replace the characterization test with an O1 CASE (C26, below); (2) change reference_import to `width = max([len(hdr or [])] + [len(r) for r in rows])` and pad hdr to that width; (3) update findings.md Q2 to say this is resolved by #647. The repro kills the base implementation (InvalidDimensions) and any variant that normalizes only to the header width.",
+  "repro": {
+   "kind": "python",
+   "code": "import tablib\nd = tablib.import_set('a,b\\n1,2,3\\n', format='csv')\nassert d.headers == ['a', 'b', ''], d.headers\nassert d.width == 3\nassert [tuple(r) for r in d] == [('1', '2', '3')]\n# exported table must re-import identically (O2)\ne = tablib.import_set(d.export('csv'), format='csv')\nassert (e.headers, [tuple(r) for r in e]) == (d.headers, [tuple(r) for r in d])\n# headers=False, first row shorter than a later one (findings.md Q2)\nn = tablib.import_set('1\\n2,3\\n', format='csv', headers=False)\nassert n.headers is None\nassert [tuple(r) for r in n] == [('1', ''), ('2', '3')]\n"
+  },
+  "fix_hint": "Replace the characterization test with CASE ('C26-row-wider-than-header', 'a,b\\n1,2,3\\n', {}, ['a','b',''], [('1','2','3')]) and CASE ('C27-no-header-first-row-shorter', '1\\n2,3\\n', {'headers': False}, None, [('1',''),('2','3')]). Make reference_import use the widest row and pad the header to it, then update findings.md Q2."
+ },
+ {
+  "id": "CMP-2",
+  "reviewer": "completeness",
+  "category": "completeness",
+  "severity": "medium",
+  "file": "src/tablib/formats/_csv.py",
+  "line": 59,
+  "claim": "No test checks that rows skipped by skip_lines are left out of the new widest-row computation, or that wider-row normalization works together with skip_lines, with or without headers. This is the headers x skip_lines x ragged pairwise cell the change touches.",
+  "evidence": "The PR's two new upstream tests and test_csv_import_set_ragged all use skip_lines=0. test_csv_import_set_skip_lines has no ragged rows, and in our suite C08 covers only a shorter row after a skip. In test_strategy.md the pairwise table cell 'skip>=1' x 'longer row' is empty. The repro kills a plausible wrong implementation that takes `width = max(len(r) for r in all_records)` (counting skipped rows), which would give width 5 and headers ['a','b','','',''] here. It also kills an implementation that pads only rows after the first data row (the base's `i > 0` guard translated to the new loop) in the headers=False plus skip variant.",
+  "repro": {
+   "kind": "python",
+   "code": "import tablib\nd = tablib.import_set('x,x,x,x,x\\na,b\\n1,2,3\\n4\\n', format='csv', skip_lines=1)\nassert d.headers == ['a', 'b', ''], d.headers\nassert d.width == 3\nassert [tuple(r) for r in d] == [('1', '2', '3'), ('4', '', '')]\nn = tablib.import_set('j,j,j,j\\n\\n1\\n2,3\\n', format='csv', skip_lines=2, headers=False)\nassert n.headers is None\nassert n.width == 2\nassert [tuple(r) for r in n] == [('1', ''), ('2', '3')]\n"
+  },
+  "fix_hint": "Add two CASES to test_csv_matrix.py, ('C28-skip-then-wider-row', ...) and ('C29-skip-no-header-wider-later', ...), so O1, O2 and O3 all run on them. Optionally add the first one upstream as test_csv_import_set_ragged_wider_after_skip_lines."
+ },
+ {
+  "id": "CMP-3",
+  "reviewer": "completeness",
+  "category": "completeness",
+  "severity": "medium",
+  "file": "src/tablib/formats/_csv.py",
+  "line": 59,
+  "claim": "Mutant import_set__mutmut_27 (`max(..., default=0)` changed to `default=1`) survives. It is not equivalent: for input whose header row is blank and that has no data rows (for example '\\n', or 'junk\\n\\n' with skip_lines=1), head gives headers None and width 0, but the mutant gives headers [''] and width 1.",
+  "evidence": "evidence.json mutation.head.survivors: import_set__mutmut_27. Why it is not equivalent: when data_rows is empty and header_row == [], head computes width = max(0, 0) = 0, so dset.headers = [] and the setter turns that into None. The mutant computes width = max(1, 0) = 1, so dset.headers = [''] and Dataset.width is 1. C24 (empty input) leaves header_row None and never reaches this branch. C22 and C23 skip every line. So no test feeds a blank header row with no data. The other surviving mutant in the changed code, mutmut_39 (`len(row) < width` changed to `<=`), is equivalent: when len(row) == width it only rebinds row to `row + []`, a fresh list with the same elements, and that list is never aliased. I dropped it.",
+  "repro": {
+   "kind": "python",
+   "code": "import tablib\nfor text, kw in [('\\n', {}), ('junk\\n\\n', {'skip_lines': 1}), ('\\r\\n', {})]:\n    d = tablib.import_set(text, format='csv', **kw)\n    assert d.headers is None, (text, d.headers)\n    assert d.width == 0, (text, d.width)\n    assert d.height == 0\n"
+  },
+  "fix_hint": "Add CASE ('C30-blank-header-line-only', '\\n', {}, None, []) to test_csv_matrix.py."
+ },
+ {
+  "id": "CMP-4",
+  "reviewer": "completeness",
+  "category": "completeness",
+  "severity": "medium",
+  "file": "src/tablib/formats/_csv.py",
+  "line": 62,
+  "claim": "When the header row is blank but data rows follow (for example '\\n1,2\\n' with headers=True, or 'title\\n\\n1,Ann\\n' with skip_lines=1), the PR silently changes dset.headers from None (base) to synthetic empty names ['', '']. No test in either suite pins either behaviour.",
+  "evidence": "On base, `dset.headers = row` with row == [] reaches the setter's `if collection: ... else: self.__headers = None`, so headers stay None. On head, `dset.headers = header_row + [''] * (width - len(header_row))` turns [] into ['', ''] before the setter sees it. This is an observable behaviour change outside the PR's stated scope (issue #226 is about rows wider than the header). The repro below pins head's current output so the fixer has an executable test. Whoever decides on correctness should confirm whether this was intended. If it was not, the fix is to pad only a non-empty header_row, and the repro's expected headers become None. Either way the test kills an implementation that switches between the two behaviours unnoticed.",
+  "repro": {
+   "kind": "python",
+   "code": "import tablib\nd = tablib.import_set('\\n1,2\\n', format='csv')\nassert [tuple(r) for r in d] == [('1', '2')]\nassert d.width == 2\nassert d.headers == ['', ''], d.headers  # head behaviour; base gives None\ns = tablib.import_set('title\\n\\n1,Ann\\n', format='csv', skip_lines=1)\nassert [tuple(r) for r in s] == [('1', 'Ann')]\nassert s.headers == ['', ''], s.headers\n"
+  },
+  "fix_hint": "Decide what is intended. If base behaviour should be kept, use `if header_row:` (truthiness) around the header padding and assert headers is None. Then add the agreed result as a CASE ('C31-blank-header-line-with-data', '\\n1,2\\n', {}, <expected>, [('1','2')])."
+ }
+]

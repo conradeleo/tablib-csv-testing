@@ -1,0 +1,10 @@
+[
+ {"finding": "COR-1", "status": "fixed", "action": "tablib (head): pad the header only when the header row is non-empty, so a blank header line keeps headers=None as on master. Regression case C32 added."},
+ {"finding": "CMP-3", "status": "fixed", "action": "tests: C30/C31 (blank header line with no data) kill mutant default=1."},
+ {"finding": "CMP-1", "status": "fixed", "action": "tests: characterization test now runs only where wider rows are rejected; C26/C27 specify the #647 behaviour; O3 reference_import uses the widest row and treats a blank header line as no headers."},
+ {"finding": "M-COR-1", "status": "fixed", "action": "same root cause as CMP-1: the test encoded pre-#647 behaviour."},
+ {"finding": "CMP-2", "status": "fixed", "action": "tests: C28/C29 cover skip_lines x wider rows, with and without headers."},
+ {"finding": "REF-1", "status": "fixed", "action": "tablib (head): pad in place with row.extend(); dropped the no-op length guard."},
+ {"finding": "REF-2", "status": "fixed", "action": "tablib (head): width computed in the reading loop; the separate max() pass is gone."},
+ {"finding": "COR-2", "status": "deferred", "action": "Design decision for the #647 maintainers (unique names for padded headers vs. documenting that .dict needs unique headers). Pinned by strict xfail test_padded_headers_keep_every_value_in_dict; to be raised as a review question on #647."}
+]

@@ -55,3 +55,18 @@ M3 把補齊條件 `i > 0` 改成 `i > skip_lines`。兩者只在 `0 < i ≤ ski
 | #497 / #456 skip_lines、ragged 支援 | 已合併 | 當時加入的測試即為我們的基準案例來源 |
 
 W14 送 PR 前必須重做此表。
+
+## After-change review of upstream PR #647 — 2026-11-17
+
+流程與完整報告見 [`after_change_flow.md`](after_change_flow.md)、[`../results/after_change/pr647/report.md`](../results/after_change/pr647/report.md)。
+
+| # | 發現 | 狀態 |
+|---|---|---|
+| F6 (COR-1) | PR #647 讓「標題位置是空行」的檔案得到假標題 `['', '']`（master 為 `None`），`.dict` 因此遺失資料 | 已修正於 `suggested_fix.patch`；C30–C32 |
+| F7 (COR-2) | 資料列比標題寬 ≥2 格時，補出的標題全為 `''`，`.dict` / JSON 匯出靜默丟欄 | deferred，strict xfail 釘住；待在 #647 提問 |
+| F8 | csv-spectrum 的 `location_coordinates` 預期 JSON 與 CSV 內容不一致（語料本身的錯） | E2E 中標為 `not_run` 並記錄原因 |
+| F9 | mutmut 的 57 個語法 mutant，upstream 測試已殺 47 個，存活的 10 個多為 equivalent 或屬範圍外的 `detect()`；但我們依風險手寫的 M1/M2/M5/M8 原測試全部漏掉 → 自動與手寫 mutation 互補 | 寫入報告 |
+| F10 | Pollock 真實污染檔：tablib 在 master 上 24 個檔中有 11 個無法與 clean 版本完全一致（多列標題、多表、多字元分隔符…）；PR #647 把其中 4 個從例外變成部分正確載入 | `preexisting`，列為 tablib 已知限制 |
+
+Q2、Q3 的狀態：若 #647 合併即解決；我們的測試已改為依 tablib 實際行為自動選擇規格（`requires_widest_row` / `requires_wider_rejected`），在兩種版本上都有效。
+

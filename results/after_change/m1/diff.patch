@@ -1,0 +1,16 @@
+diff --git a/src/tablib/formats/_csv.py b/src/tablib/formats/_csv.py
+index e57e1d9..ae514c9 100644
+--- a/src/tablib/formats/_csv.py
++++ b/src/tablib/formats/_csv.py
+@@ -46,8 +46,9 @@ class CSVFormat:
+         for i, row in enumerate(rows):
+             if i < skip_lines:
+                 continue
+-            if i == skip_lines and headers:
+-                dset.headers = row
++            if i == skip_lines:
++                if headers:
++                    dset.headers = row
+             elif row:
+                 if i > 0 and len(row) < dset.width:
+                     row += [''] * (dset.width - len(row))

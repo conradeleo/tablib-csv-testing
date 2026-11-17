@@ -1,0 +1,2940 @@
+{
+ "meta": {
+  "label": "pr647",
+  "base_ref": "master",
+  "head_ref": "pull/647/merge",
+  "base_sha": "b6a75dcbe01cc42b3fd45ae5005901e2639fa7a7",
+  "head_sha": "83da0b5362ec66e4fa3217efc13f02325157e3c3",
+  "created": "2026-11-17T06:23:38+00:00"
+ },
+ "platform": "Linux-6.18.44-fc-v553-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "changed_files": [
+  "src/tablib/formats/_csv.py",
+  "tests/test_tablib.py"
+ ],
+ "changed_functions": [
+  "CSVFormat.import_set"
+ ],
+ "checks": [
+  {
+   "id": "build",
+   "kind": "build",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_registry_import.RegistryImportTests::test_builtin_format_iteration_before_dataset_access",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_registry_import.RegistryImportTests::test_builtin_format_lookup_before_dataset_access",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_registry_import.RegistryImportTests::test_custom_registration_is_preserved",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_registry_import.RegistryImportTests::test_import_and_iterator_creation_preserve_lazy_loading",
+   "kind": "upstream",
+   "base": null,
+   "head": null,
+   "status": "not_run",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_column_delete",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_column_select",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_column_sort",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_export_options",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_formatter_support_kwargs",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_mac_os_lf",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_commas_embedded",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_ragged",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_ragged_wider_no_headers",
+   "kind": "upstream",
+   "base": null,
+   "head": true,
+   "status": "pass",
+   "note": "new check"
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_ragged_wider_than_header",
+   "kind": "upstream",
+   "base": null,
+   "head": true,
+   "status": "pass",
+   "note": "new check"
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_semicolon_with_spaces",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_semicolons",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_skip_lines",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_with_newlines",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_with_spaces",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_import_set_with_unicode_str",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_csv_stream_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CSVTests::test_unicode_csv",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CliTests::test_cli_export_github",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CliTests::test_cli_export_grid",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.CliTests::test_cli_export_simple",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.DBFTests::test_dbf_export_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.DBFTests::test_dbf_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.DBFTests::test_dbf_format_extension",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.DBFTests::test_dbf_import_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.DocTests::test_rst_formatter_doctests",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_databook_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_databook_export_escaped",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_dataset_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_export_none_value",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_import",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_import_no_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_import_no_table",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.HTMLTests::test_html_import_table_id",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JSONTests::test_json_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JSONTests::test_json_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JSONTests::test_json_import_book",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JSONTests::test_json_import_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JSONTests::test_json_list_of_lists",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JiraTests::test_jira_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JiraTests::test_jira_export_empty_dataset",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JiraTests::test_jira_export_no_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.JiraTests::test_jira_export_none_and_empty_values",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.LatexTests::test_latex_escaping",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.LatexTests::test_latex_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.LatexTests::test_latex_export_caption",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.LatexTests::test_latex_export_empty_dataset",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.LatexTests::test_latex_export_no_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.LatexTests::test_latex_export_none_values",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_export_dates",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_export_display",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_export_import_boolean",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_export_import_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_import_book",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_import_set_ragged",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_import_set_skip_lines",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.ODSTests::test_ods_unknown_value_type",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.RSTTests::test_empty_string",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.RSTTests::test_rst_export_empty_column_without_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.RSTTests::test_rst_export_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.RSTTests::test_rst_force_grid",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.SQLFormatTests::test_sql_date_and_timestamp_literals",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.SQLFormatTests::test_sql_microseconds_and_default_table",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.SQLFormatTests::test_sql_no_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.SQLFormatTests::test_sql_regular_literals",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TSVTests::test_tsv_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TSVTests::test_tsv_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TSVTests::test_tsv_import_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_add_callable_column",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_add_column",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_add_column_no_data_no_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_add_column_no_data_with_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_add_column_with_header_and_data_exists",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_add_column_with_header_and_headers_only_exist",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_add_column_with_header_ignored",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_auto_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_book_export_no_exceptions",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_book_import_from_file",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_book_unsupported_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_book_unsupported_loading",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_column_stacking",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_column_stacking_headerless",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_data_slicing",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_databook_add_sheet_accepts_dataset_subclasses",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_databook_add_sheet_accepts_only_dataset_instances",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_databook_formatter_support_kwargs",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_databook_formatter_with_new_lines",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_dataset_import_from_file",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_datetime_append",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_delete",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_delitem_str_key_no_headers_raises",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_empty_append",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_empty_append_with_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_empty_file",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_formatters",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_formatters_all_cols",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_get",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_get_col",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_getitem_str_key_no_headers_raises",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_header_slicing",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_pickle_unpickle_dataset",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_remove_duplicates",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_append",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_contains",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_has_tag",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_has_tags",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_lpush",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_no_tag",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_pickle_unpickle",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_repr",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_slicing",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_row_stacking",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_separator_append",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_set_headers_with_incorrect_dimension",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_sorting",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_stack_rejects_non_dataset",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_str_no_columns",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_subset",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_transpose",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_transpose_empty_dataset",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_transpose_multiple_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_transpose_with_no_headers",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_unicode_append",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_unicode_renders_markdown_table",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_unknown_format",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.TablibTestCase::test_wipe",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_book_import_from_stream",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xls_bad_chars_sheet_name",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xls_book_date_import",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xls_book_import_with_errors",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xls_date_import",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xls_export_with_dates",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xls_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xls_import_with_errors",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSTests::test_xlsx_import_set_skip_lines",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_bad_chars_sheet_name",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_bad_dimensions",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_book_column_width_adaptive",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_book_column_width_integer",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_book_column_width_none",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_book_column_width_value_error",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_cell_values",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_column_width_adaptive",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_column_width_integer",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_column_width_none",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_column_width_value_error",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_export_book_escape_formulae",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_export_book_escape_formulae_in_header",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_export_set_escape_formulae",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_export_set_escape_formulae_in_header",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_export_set_escape_formulae_keeps_inner_equals",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_import_book_ragged",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_import_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_import_set_ragged",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_import_set_skip_lines",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_raise_ValueError_on_cell_write_during_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.XLSXTests::test_xlsx_wrong_char",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.YAMLTests::test_yaml_export",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.YAMLTests::test_yaml_export_preserves_column_order",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.YAMLTests::test_yaml_format_detect",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.YAMLTests::test_yaml_import_book",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.YAMLTests::test_yaml_import_set",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib.YAMLTests::test_yaml_load",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_fields.DbfFieldDefTestCompareCase::test_compare__eq__",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_fields.DbfFieldDefTestCompareCase::test_compare__ge__",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_fields.DbfFieldDefTestCompareCase::test_compare__gt__",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_fields.DbfFieldDefTestCompareCase::test_compare__le__",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_fields.DbfFieldDefTestCompareCase::test_compare__lt__",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_fields.DbfFieldDefTestCompareCase::test_compare__ne__",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.InvalidValueTestCase::test_sanity",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTestCase::test_getDate_datetime_date",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTestCase::test_getDate_datetime_datetime",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTestCase::test_getDate_datetime_string_yymmdd",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTestCase::test_getDate_datetime_string_yyyy_mm_dd",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTestCase::test_getDate_datetime_timestamp",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTestCase::test_getDate_none",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTimeTestCase::test_getDateTime_datetime_date",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTimeTestCase::test_getDateTime_datetime_datetime",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTimeTestCase::test_getDateTime_datetime_string",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTimeTestCase::test_getDateTime_datetime_timestamp",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsGetDateTimeTestCase::test_getDateTime_none",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsUnzfillTestCase::test_unzfill_with_nul",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "upstream::tests.test_tablib_dbfpy_packages_utils.UtilsUnzfillTestCase::test_unzfill_without_nul",
+   "kind": "upstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_longer_row_than_header_is_rejected_today",
+   "kind": "ours",
+   "base": true,
+   "head": false,
+   "status": "fail",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C01-header-basic]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C02-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C03-no-header-single-row]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C04-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C05-skip-1-with-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C06-skip-2-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C07-ragged-short-row-padded]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C08-ragged-first-row-after-skip]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C09-ragged-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C10-blank-lines-dropped]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C11-row-of-empty-fields-kept]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C12-quoted-comma]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C13-quoted-newline]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C14-escaped-quote]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C15-semicolon-delimiter]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C16-tab-delimiter]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C17-crlf-line-endings]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C18-spaces-preserved]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C19-unicode]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C20-single-column-empty-value]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C21-no-header-first-row-looks-like-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C22-skip-equals-line-count]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C23-skip-beyond-line-count]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C24-empty-input]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o1_import_matches_spec[C25-single-cell-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C01-header-basic]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C02-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C03-no-header-single-row]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C04-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C05-skip-1-with-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C06-skip-2-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C07-ragged-short-row-padded]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C08-ragged-first-row-after-skip]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C09-ragged-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C10-blank-lines-dropped]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C11-row-of-empty-fields-kept]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C12-quoted-comma]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C13-quoted-newline]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C14-escaped-quote]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C15-semicolon-delimiter]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C16-tab-delimiter]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C17-crlf-line-endings]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C18-spaces-preserved]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C19-unicode]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C20-single-column-empty-value]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C21-no-header-first-row-looks-like-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C22-skip-equals-line-count]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C23-skip-beyond-line-count]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C24-empty-input]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o2_export_then_reimport_is_stable[C25-single-cell-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C01-header-basic]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C02-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C03-no-header-single-row]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C04-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C05-skip-1-with-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C06-skip-2-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C07-ragged-short-row-padded]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C08-ragged-first-row-after-skip]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C09-ragged-no-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C10-blank-lines-dropped]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C11-row-of-empty-fields-kept]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C12-quoted-comma]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C13-quoted-newline]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C14-escaped-quote]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C15-semicolon-delimiter]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C16-tab-delimiter]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C17-crlf-line-endings]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C18-spaces-preserved]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C19-unicode]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C20-single-column-empty-value]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C21-no-header-first-row-looks-like-header]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C22-skip-equals-line-count]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C23-skip-beyond-line-count]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C24-empty-input]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o3_agrees_with_reference_parser[C25-single-cell-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C01-header-basic]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C04-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C07-ragged-short-row-padded]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C10-blank-lines-dropped]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C11-row-of-empty-fields-kept]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C12-quoted-comma]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C13-quoted-newline]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C14-escaped-quote]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C17-crlf-line-endings]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C18-spaces-preserved]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C19-unicode]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C20-single-column-empty-value]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C24-empty-input]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_headers_false_keeps_header_as_first_row[C25-single-cell-header-only]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_line_ending_does_not_change_table[CRLF]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_line_ending_does_not_change_table[CR]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_line_ending_does_not_change_table[LF]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C01-header-basic-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C01-header-basic-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C01-header-basic-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C04-header-only-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C04-header-only-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C04-header-only-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C07-ragged-short-row-padded-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C07-ragged-short-row-padded-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C07-ragged-short-row-padded-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C10-blank-lines-dropped-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C10-blank-lines-dropped-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C10-blank-lines-dropped-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C11-row-of-empty-fields-kept-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C11-row-of-empty-fields-kept-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C11-row-of-empty-fields-kept-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C12-quoted-comma-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C12-quoted-comma-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C12-quoted-comma-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C13-quoted-newline-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C13-quoted-newline-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C13-quoted-newline-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C14-escaped-quote-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C14-escaped-quote-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C14-escaped-quote-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C17-crlf-line-endings-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C17-crlf-line-endings-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C17-crlf-line-endings-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C18-spaces-preserved-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C18-spaces-preserved-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C18-spaces-preserved-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C19-unicode-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C19-unicode-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C19-unicode-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C20-single-column-empty-value-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C20-single-column-empty-value-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C20-single-column-empty-value-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C24-empty-input-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C24-empty-input-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C24-empty-input-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C25-single-cell-header-only-0]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C25-single-cell-header-only-1]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_matrix::test_o4_prefix_n_lines_and_skip_n_is_identity[C25-single-cell-header-only-3]",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ours::test_csv_properties::test_roundtrip_any_table",
+   "kind": "ours",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": ""
+  }
+ ],
+ "mutation": {
+  "base": {
+   "status": "ran",
+   "stats": {
+    "killed": 47,
+    "survived": 10,
+    "total": 57,
+    "no_tests": 0,
+    "skipped": 0,
+    "suspicious": 0,
+    "timeout": 0,
+    "check_was_interrupted_by_user": 0,
+    "segfault": 0
+   },
+   "survivors": [
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁexport_stream_set__mutmut_12",
+     "function": "CSVFormat.export_stream_set",
+     "diff": "-    for row in dataset._package(dicts=False):\n+    for row in dataset._package(dicts=None):"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁexport_stream_set__mutmut_16",
+     "function": "CSVFormat.export_stream_set",
+     "diff": "-    stream.seek(0)\n+    stream.seek(1)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_19",
+     "function": "CSVFormat.import_set",
+     "diff": "-            if i > 0 and len(row) < dset.width:\n+            if i > 0 or len(row) < dset.width:"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_20",
+     "function": "CSVFormat.import_set",
+     "diff": "-            if i > 0 and len(row) < dset.width:\n+            if i >= 0 and len(row) < dset.width:"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_22",
+     "function": "CSVFormat.import_set",
+     "diff": "-            if i > 0 and len(row) < dset.width:\n+            if i > 0 and len(row) <= dset.width:"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_2",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2048), delimiters=None)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_4",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2048), )"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_5",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(None), delimiters=delimiter or cls.DEFAULT_DELIMITER)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_6",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2049), delimiters=delimiter or cls.DEFAULT_DELIMITER)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_7",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter and cls.DEFAULT_DELIMITER)"
+    }
+   ],
+   "deselected": []
+  },
+  "head": {
+   "status": "ran",
+   "stats": {
+    "killed": 65,
+    "survived": 9,
+    "total": 74,
+    "no_tests": 0,
+    "skipped": 0,
+    "suspicious": 0,
+    "timeout": 0,
+    "check_was_interrupted_by_user": 0,
+    "segfault": 0
+   },
+   "survivors": [
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁexport_stream_set__mutmut_12",
+     "function": "CSVFormat.export_stream_set",
+     "diff": "-    for row in dataset._package(dicts=False):\n+    for row in dataset._package(dicts=None):"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁexport_stream_set__mutmut_16",
+     "function": "CSVFormat.export_stream_set",
+     "diff": "-    stream.seek(0)\n+    stream.seek(1)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_27",
+     "function": "CSVFormat.import_set",
+     "diff": "-    width = max((len(r) for r in data_rows), default=0)\n+    width = max((len(r) for r in data_rows), default=1)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_39",
+     "function": "CSVFormat.import_set",
+     "diff": "-        if len(row) < width:\n+        if len(row) <= width:"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_2",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2048), delimiters=None)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_4",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2048), )"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_5",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(None), delimiters=delimiter or cls.DEFAULT_DELIMITER)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_6",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2049), delimiters=delimiter or cls.DEFAULT_DELIMITER)"
+    },
+    {
+     "name": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_7",
+     "function": "CSVFormat.detect",
+     "diff": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter or cls.DEFAULT_DELIMITER)\n+        csv.Sniffer().sniff(stream.read(2048), delimiters=delimiter and cls.DEFAULT_DELIMITER)"
+    }
+   ],
+   "deselected": [
+    "tests/fp/test_csv_matrix.py::test_longer_row_than_header_is_rejected_today"
+   ]
+  }
+ },
+ "diff_coverage": {
+  "status": "ran",
+  "percent": 100,
+  "violations": {}
+ },
+ "lint": {
+  "base": [
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM115",
+    "message": "Use a context manager for opening files",
+    "line": 409
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B018",
+    "message": "Found useless expression. Either assign it to a variable or remove it.",
+    "line": 1129
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B018",
+    "message": "Found useless expression. Either assign it to a variable or remove it.",
+    "line": 1575
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM117",
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "line": 1847
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter",
+    "line": 1924
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B904",
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "line": 1927
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM113",
+    "message": "Use `enumerate()` for index variable `index` in `for` loop",
+    "line": 1930
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter",
+    "line": 1967
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B904",
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "line": 1970
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM113",
+    "message": "Use `enumerate()` for index variable `index` in `for` loop",
+    "line": 1974
+   }
+  ],
+  "head": [
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM115",
+    "message": "Use a context manager for opening files",
+    "line": 409
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B018",
+    "message": "Found useless expression. Either assign it to a variable or remove it.",
+    "line": 1153
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B018",
+    "message": "Found useless expression. Either assign it to a variable or remove it.",
+    "line": 1599
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM117",
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "line": 1871
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter",
+    "line": 1948
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B904",
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "line": 1951
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM113",
+    "message": "Use `enumerate()` for index variable `index` in `for` loop",
+    "line": 1954
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B905",
+    "message": "`zip()` without an explicit `strict=` parameter",
+    "line": 1991
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "B904",
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "line": 1994
+   },
+   {
+    "file": "tests/test_tablib.py",
+    "code": "SIM113",
+    "message": "Use `enumerate()` for index variable `index` in `for` loop",
+    "line": 1998
+   }
+  ]
+ },
+ "machine_findings": [
+  {
+   "id": "M-COR-1",
+   "reviewer": "machine",
+   "category": "correctness",
+   "severity": "high",
+   "claim": "check regressed on head: ours::test_csv_matrix::test_longer_row_than_header_is_rejected_today",
+   "repro": {
+    "kind": "check",
+    "check": "ours::test_csv_matrix::test_longer_row_than_header_is_rejected_today"
+   }
+  },
+  {
+   "id": "M-CMP-2",
+   "reviewer": "machine",
+   "category": "completeness",
+   "severity": "medium",
+   "claim": "surviving mutant in changed function CSVFormat.import_set",
+   "evidence": "-    width = max((len(r) for r in data_rows), default=0)\n+    width = max((len(r) for r in data_rows), default=1)",
+   "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_27"
+  },
+  {
+   "id": "M-CMP-3",
+   "reviewer": "machine",
+   "category": "completeness",
+   "severity": "medium",
+   "claim": "surviving mutant in changed function CSVFormat.import_set",
+   "evidence": "-        if len(row) < width:\n+        if len(row) <= width:",
+   "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_39"
+  }
+ ]
+}

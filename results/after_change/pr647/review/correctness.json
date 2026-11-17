@@ -1,0 +1,47 @@
+[
+ {
+  "id": "COR-1",
+  "reviewer": "correctness",
+  "category": "correctness",
+  "severity": "medium",
+  "file": "src/tablib/formats/_csv.py",
+  "line": 62,
+  "claim": "For CSV input \"\\na,b\\n1,2\\n\" (a blank line in the header position, headers=True), head creates the fake header ['', ''] where base gave headers=None; this changes behaviour the PR does not mention, and dset.dict then merges each row into {'': <last cell>}, so data is lost.",
+  "evidence": "Base runs `dset.headers = row` with row == []. Dataset._set_headers (core.py:316-322) treats an empty collection as no headers, so base gives headers None and rows [('a','b'),('1','2')]. Head stores header_row = [], computes width = 2 from the data rows, then runs `dset.headers = header_row + [''] * (width - len(header_row))`, which is ['', '']. That list is truthy, so it is kept. Expected: headers None, rows [('a','b'),('1','2')]. Actual on head: headers ['', ''], and dset.dict == [{'': 'b'}, {'': '2'}]. CSV export also gains a spurious ',' first line. The PR states its intent as ragged-row width normalization (issue #226), which does not cover a missing header.",
+  "repro": {
+   "kind": "python",
+   "code": "import tablib\nd = tablib.import_set(\"\\na,b\\n1,2\\n\", format=\"csv\")\nassert d.headers is None, d.headers\nassert [tuple(r) for r in d] == [(\"a\", \"b\"), (\"1\", \"2\")], list(d)\n"
+  },
+  "fix_hint": "Pad the header only when header_row is non-empty, e.g. `if header_row:`. An empty header row should leave headers unset, as on base."
+ },
+ {
+  "id": "COR-2",
+  "reviewer": "correctness",
+  "category": "correctness",
+  "severity": "medium",
+  "file": "src/tablib/formats/_csv.py",
+  "line": 62,
+  "claim": "For CSV input \"H\\nA,B,C\\n\" (a data row two or more cells wider than the header), head pads the headers to ['H', '', ''] with duplicate '' names, so dset.dict / JSON export drops column B: you get {'H': 'A', '': 'C'} instead of three values.",
+  "evidence": "Head pads the header with `[''] * (width - len(header_row))`, so every added column gets the same name ''. Dataset._package (core.py:301) builds each row with `dict(zip(self.headers, row))`, so later duplicate keys overwrite earlier ones, and dset[''] returns only the first padded column. The PR's own test covers only one extra column (['H1','H2','']), which hides the collision. Base rejects this input with InvalidDimensions, so it never loses data silently.",
+  "repro": {
+   "kind": "python",
+   "code": "import tablib\nfrom tablib.exceptions import InvalidDimensions\ntry:\n    d = tablib.import_set(\"H\\nA,B,C\\n\", format=\"csv\")\nexcept InvalidDimensions:\n    raise SystemExit(0)\nrow = d.dict[0]\nassert sorted(row.values()) == [\"A\", \"B\", \"C\"], row\n"
+  },
+  "fix_hint": "Give the padded headers unique names, or pad with None and document that the dict/JSON export needs unique headers."
+ },
+ {
+  "id": "COR-3",
+  "reviewer": "correctness",
+  "category": "correctness",
+  "severity": "low",
+  "file": "final_project/tests/test_csv_matrix.py",
+  "line": 197,
+  "claim": "Our characterization test test_longer_row_than_header_is_rejected_today expects InvalidDimensions for \"a,b\\n1,2,3\\n\", but head now returns headers ['a','b',''] and row ('1','2','3'). The PR intends this change (docs/findings.md Q3), so the test must change, not the code.",
+  "evidence": "evidence.md: `ours::test_csv_matrix::test_longer_row_than_header_is_rejected_today | True | False | fail` (M-COR-1). The PR's new upstream test test_csv_import_set_ragged_wider_than_header asserts exactly this widened result. The test's own comment says the behaviour is kept 'NOT proposed upstream because open PR #647 ... intends to change it'.",
+  "repro": {
+   "kind": "check",
+   "check": "ours::test_csv_matrix::test_longer_row_than_header_is_rejected_today"
+  },
+  "fix_hint": "Replace the test with an O1 case: \"a,b\\n1,2,3\\n\" -> headers ['a','b',''], rows [('1','2','3')]. Make reference_import in test_csv_matrix.py use the widest row as the width too."
+ }
+]

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "After-change finding (reviewer output) and verdict (verifier output)",
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["id", "reviewer", "category", "severity", "claim"],
+      "properties": {
+        "id": {"type": "string", "description": "COR-n / CMP-n / REF-n (machine findings use M- prefix)"},
+        "reviewer": {"enum": ["correctness", "completeness", "refactor", "machine"]},
+        "category": {"enum": ["correctness", "completeness", "refactor"]},
+        "severity": {"enum": ["high", "medium", "low"]},
+        "file": {"type": "string", "description": "path relative to the tablib worktree, or final_project/..."},
+        "line": {"type": "integer"},
+        "claim": {"type": "string", "description": "one sentence: what is wrong, for which input"},
+        "evidence": {"type": "string", "description": "spec text, evidence.md line, or code quote that supports the claim"},
+        "repro": {
+          "type": "object",
+          "description": "Executable proof, run by ac.py verify on head and base. correctness/refactor: EXIT 0 on correct code, raise on the defect (confirmed = fails on head). completeness: the missing test itself (confirmed = passes on head).",
+          "oneOf": [
+            {"required": ["kind", "code"], "properties": {"kind": {"const": "python"}, "code": {"type": "string"}}},
+            {"required": ["kind", "check"], "properties": {"kind": {"const": "check"}, "check": {"type": "string"}}}
+          ]
+        },
+        "fix_hint": {"type": "string"}
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["id", "verdict", "reason"],
+      "properties": {
+        "id": {"type": "string"},
+        "verdict": {"enum": ["stands", "refuted"]},
+        "reason": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+diff --git a/src/tablib/formats/_csv.py b/src/tablib/formats/_csv.py
+index c1ad011..c92aa45 100644
+--- a/src/tablib/formats/_csv.py
++++ b/src/tablib/formats/_csv.py
+@@ -44,8 +44,11 @@ class CSVFormat:
+ 
+         rows = csv.reader(in_stream, **kwargs)
+ 
+-        header_row = None
++        # Ragged rows are normalized to the width of the widest row by filling
++        # in empty elements, not just to the width of the header row (issue #226).
++        header_row = []
+         data_rows = []
++        width = 0
+         for i, row in enumerate(rows):
+             if i < skip_lines:
+                 continue
+@@ -53,17 +56,15 @@ class CSVFormat:
+                 header_row = row
+             elif row:
+                 data_rows.append(row)
++            width = max(width, len(row))
+ 
+-        # Ragged rows are normalized to the width of the widest row by filling
+-        # in empty elements, not just to the width of the header row (issue #226).
+-        width = max((len(r) for r in data_rows), default=0)
+-        if header_row is not None:
+-            width = max(width, len(header_row))
++        # A blank header line means "no headers", as before (an empty list
++        # leaves Dataset.headers unset); only a real header row is padded.
++        if header_row:
+             dset.headers = header_row + [''] * (width - len(header_row))
+ 
+         for row in data_rows:
+-            if len(row) < width:
+-                row = row + [''] * (width - len(row))
++            row.extend([''] * (width - len(row)))
+             dset.append(row)
+ 
+     @classmethod
