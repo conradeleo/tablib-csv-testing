@@ -9,12 +9,15 @@ on:
       head:
         description: "tablib ref to test (branch, sha, or pull/<n>/merge)"
         default: "pull/647/merge"
+      head_patch:
+        description: "optional patch (path in this repo) applied on top of head"
+        default: ""
       base:
         description: "tablib base ref"
         default: "master"
       label:
-        description: "result folder name"
-        default: "pr647"
+        description: "result folder name (use a ci- prefix to keep committed review results separate)"
+        default: "ci-pr647"
       mode:
         description: "minimal = this platform; full = + Windows and macOS"
         type: choice
@@ -26,10 +29,14 @@ on:
 permissions:
   contents: read
 
+# On pull_request the workflow tests itself on a change that must pass:
+# tablib PR #647 plus the fix our own review produced. Dispatch it manually
+# with an empty head_patch to gate the raw PR (it is BLOCKED by COR-1).
 env:
   HEAD_REF: ${{ inputs.head || 'pull/647/merge' }}
+  HEAD_PATCH: ${{ github.event_name == 'pull_request' && 'final_project/results/after_change/pr647/suggested_fix.patch' || inputs.head_patch }}
   BASE_REF: ${{ inputs.base || 'master' }}
-  LABEL: ${{ inputs.label || 'pr647' }}
+  LABEL: ${{ inputs.label || (github.event_name == 'pull_request' && 'ci-pr647-fixed' || 'ci-pr647') }}
   MODE: ${{ inputs.mode || 'minimal' }}
 
 jobs:
@@ -50,7 +57,7 @@ jobs:
         run: |
           . final_project/work/venv-tools/bin/activate
           AC=final_project/after_change/ac.py
-          python $AC prepare  --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF"
+          python $AC prepare  --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF" ${HEAD_PATCH:+--head-patch "$HEAD_PATCH"}
           python $AC evidence --label "$LABEL"
           python $AC verify   --label "$LABEL"
           python $AC check    --label "$LABEL"
@@ -100,7 +107,7 @@ jobs:
           "$VBIN/python" -m pip uninstall -y -q tablib || true
       - name: prepare + e2e on head (final code) and base
         run: |
-          $PY final_project/after_change/ac.py prepare --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF"
+          $PY final_project/after_change/ac.py prepare --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF" ${HEAD_PATCH:+--head-patch "$HEAD_PATCH"}
           $PY final_project/after_change/ac.py e2e --label "$LABEL" --mode "$MODE" --platform-tag "${{ runner.os }}"
       - uses: actions/upload-artifact@v4
         with:
