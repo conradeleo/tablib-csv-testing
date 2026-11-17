@@ -36,6 +36,7 @@ CSV「讀得進來」不等於「讀對了」。我們用**有明確權威來源
 | [`docs/findings.md`](docs/findings.md) | 基準測試觀察、已發現的行為疑點、與 upstream 現有 PR 的關係 | Impact & Challenge 10 % |
 | [`docs/after_change_flow.md`](docs/after_change_flow.md) | **After-change flow**：Review（3 reviewers + verifier）→ Fix（單一 editor）→ E2E（真實 CSV 語料 + 真實應用），四種狀態 pass/fail/preexisting/not_run | Technical Depth、Impact |
 | [`progress/`](progress/) | 每週進度報告（Week 9–15） | Progress Report |
+| [`slides/progress_20261117.md`](slides/progress_20261117.md)（[PDF](slides/progress_20261117.pdf)） | 進度簡報：所有檔案、已解決的問題、剩下給組員的工作 A–K | Demo、組內分工 |
 
 ## 目錄結構
 
@@ -56,6 +57,7 @@ final_project/
 │   └── run_mutants.sh        # 每個 mutant：原測試 vs 原測試+我們的測試
 ├── results/                  # 每次執行的輸出（commit 進來當證據）
 ├── progress/                 # 週報
+├── slides/                   # 進度簡報（Marp Markdown + PDF）
 └── work/                     # (gitignored) tablib checkout 與 venv
 ```
 
