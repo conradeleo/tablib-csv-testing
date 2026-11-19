@@ -1,4 +1,4 @@
-name: final-project-after-change
+name: after-change
 
 # Review -> Fix -> E2E for a tablib change. Fix is done by one editor
 # (a person or the fp-fixer agent) outside CI; CI produces the evidence,
@@ -24,7 +24,7 @@ on:
         options: [minimal, full]
         default: minimal
   pull_request:
-    paths: ["final_project/after_change/**", ".claude/agents/fp-*", ".github/workflows/final_project_after_change.yml"]
+    paths: ["after_change/**", "tests/**", ".claude/agents/fp-*", ".github/workflows/after-change.yml"]
 
 permissions:
   contents: read
@@ -34,7 +34,7 @@ permissions:
 # with an empty head_patch to gate the raw PR (it is BLOCKED by COR-1).
 env:
   HEAD_REF: ${{ inputs.head || 'pull/647/merge' }}
-  HEAD_PATCH: ${{ github.event_name == 'pull_request' && 'final_project/results/after_change/pr647/suggested_fix.patch' || inputs.head_patch }}
+  HEAD_PATCH: ${{ github.event_name == 'pull_request' && 'results/after_change/pr647/suggested_fix.patch' || inputs.head_patch }}
   BASE_REF: ${{ inputs.base || 'master' }}
   LABEL: ${{ inputs.label || (github.event_name == 'pull_request' && 'ci-pr647-fixed' || 'ci-pr647') }}
   MODE: ${{ inputs.mode || 'minimal' }}
@@ -52,16 +52,16 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with: { python-version: "3.13" }
-      - run: final_project/after_change/setup_tools.sh
+      - run: after_change/setup_tools.sh
       - name: prepare + evidence + verify (machine findings)
         run: |
-          . final_project/work/venv-tools/bin/activate
-          AC=final_project/after_change/ac.py
+          . work/venv-tools/bin/activate
+          AC=after_change/ac.py
           python $AC prepare  --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF" ${HEAD_PATCH:+--head-patch "$HEAD_PATCH"}
           python $AC evidence --label "$LABEL"
           python $AC verify   --label "$LABEL"
           python $AC check    --label "$LABEL"
-          cat final_project/results/after_change/$LABEL/evidence.md >> "$GITHUB_STEP_SUMMARY"
+          cat results/after_change/$LABEL/evidence.md >> "$GITHUB_STEP_SUMMARY"
       - name: LLM reviewers + verifier (read-only)
         if: env.HAS_CLAUDE == 'true'
         uses: anthropics/claude-code-action@v1
@@ -72,16 +72,16 @@ jobs:
             Run ONLY section 1 (Review) of .claude/skills/after-change/SKILL.md for label ${{ env.LABEL }}.
             The evidence step has already run. Launch fp-correctness-reviewer, fp-completeness-reviewer and
             fp-refactor-reviewer in parallel, write findings.json, run fp-verifier, write verifier.json, then
-            run `final_project/work/venv-tools/bin/python final_project/after_change/ac.py verify --label ${{ env.LABEL }}`.
+            run `work/venv-tools/bin/python after_change/ac.py verify --label ${{ env.LABEL }}`.
             Do not edit any other file. Do not run the fixer.
           claude_args: >-
             --max-turns 40
-            --allowedTools "Agent,Read,Grep,Glob,Write(final_project/results/after_change/**),Bash(final_project/work/venv-tools/bin/python final_project/after_change/ac.py verify:*)"
+            --allowedTools "Agent,Read,Grep,Glob,Write(results/after_change/**),Bash(work/venv-tools/bin/python after_change/ac.py verify:*)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: review-${{ env.LABEL }}
-          path: final_project/results/after_change/${{ env.LABEL }}/
+          path: results/after_change/${{ env.LABEL }}/
 
   e2e:
     name: "3 · E2E (${{ matrix.os }})"
@@ -100,19 +100,19 @@ jobs:
         with: { python-version: "3.13" }
       - name: tools venv
         run: |
-          python -m venv final_project/work/venv-tools
-          VBIN=final_project/work/venv-tools/bin; [ -d "$VBIN" ] || VBIN=final_project/work/venv-tools/Scripts
+          python -m venv work/venv-tools
+          VBIN=work/venv-tools/bin; [ -d "$VBIN" ] || VBIN=work/venv-tools/Scripts
           echo "PY=$VBIN/python" >> "$GITHUB_ENV"
-          "$VBIN/python" -m pip install -q -r final_project/after_change/requirements-tools.txt
+          "$VBIN/python" -m pip install -q -r after_change/requirements-tools.txt
           "$VBIN/python" -m pip uninstall -y -q tablib || true
       - name: prepare + e2e on head (final code) and base
         run: |
-          $PY final_project/after_change/ac.py prepare --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF" ${HEAD_PATCH:+--head-patch "$HEAD_PATCH"}
-          $PY final_project/after_change/ac.py e2e --label "$LABEL" --mode "$MODE" --platform-tag "${{ runner.os }}"
+          $PY after_change/ac.py prepare --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF" ${HEAD_PATCH:+--head-patch "$HEAD_PATCH"}
+          $PY after_change/ac.py e2e --label "$LABEL" --mode "$MODE" --platform-tag "${{ runner.os }}"
       - uses: actions/upload-artifact@v4
         with:
           name: e2e-${{ env.LABEL }}-${{ runner.os }}
-          path: final_project/results/after_change/${{ env.LABEL }}/e2e-*.json
+          path: results/after_change/${{ env.LABEL }}/e2e-*.json
 
   report:
     name: "Report"
@@ -125,12 +125,12 @@ jobs:
         with: { python-version: "3.13" }
       - uses: actions/download-artifact@v4
         with:
-          path: final_project/results/after_change/${{ env.LABEL }}/
+          path: results/after_change/${{ env.LABEL }}/
           merge-multiple: true
       - run: |
-          python final_project/after_change/ac.py report --label "$LABEL" --strict
-          cat final_project/results/after_change/$LABEL/report.md >> "$GITHUB_STEP_SUMMARY"
+          python after_change/ac.py report --label "$LABEL" --strict
+          cat results/after_change/$LABEL/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: report-${{ env.LABEL }}
-          path: final_project/results/after_change/${{ env.LABEL }}/
+          path: results/after_change/${{ env.LABEL }}/

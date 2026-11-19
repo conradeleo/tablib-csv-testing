@@ -1,5 +1,7 @@
 # Final Project — 強化 Tablib 的 CSV 匯入與匯出測試
 
+> 本 repo 由 `conradeleo/2026_test` 的 `final_project/` 資料夾拆出（2026-11-19），保留原 commit 歷史；包含原 PR #1 的 after-change 流程與簡報。
+
 軟體測試期末專題｜**Category 1 — Open Source Testing Contribution**｜組別 3
 
 | 組員 | 學號 |
@@ -41,7 +43,7 @@ CSV「讀得進來」不等於「讀對了」。我們用**有明確權威來源
 ## 目錄結構
 
 ```
-final_project/
+tablib-csv-testing/
 ├── README.md
 ├── requirements.txt          # pytest, pytest-cov, hypothesis
 ├── docs/                     # 計畫與策略文件
@@ -64,7 +66,6 @@ final_project/
 ## 如何重現
 
 ```bash
-cd final_project
 ./scripts/setup.sh            # 下載 tablib 並固定在 b6a75dc
 . work/venv/bin/activate
 ./scripts/run_baseline.sh     # → results/baseline_<date>.txt
@@ -75,7 +76,6 @@ python -m pytest tests        # 我們的測試（對未修改的 tablib 應全�
 ### 對任一變更執行 after-change flow
 
 ```bash
-cd final_project
 ./after_change/setup_tools.sh && . work/venv-tools/bin/activate   # 工具環境（不含 tablib）
 python after_change/ac.py all --label pr647 --head pull/647/merge  # machine-only：evidence→verify→check→E2E→report
 # 含 LLM reviewers / verifier / fixer：在 Claude Code 中執行 /after-change pull/647/merge pr647
@@ -83,11 +83,11 @@ python after_change/ac.py all --label pr647 --head pull/647/merge  # machine-onl
 
 結果在 `results/after_change/<label>/report.md`。已執行：[PR #647](results/after_change/pr647/report.md)（READY，找到並修正 1 個 bug、1 個待維護者決定）、[植入錯誤 M1](results/after_change/m1/report.md)（BLOCKED）。
 
-CI：`.github/workflows/final_project.yml` 在每次 push / PR 時於 Python 3.11 與 3.13 上跑上述三個步驟，並把 `results/` 上傳成 artifact。
+CI：`.github/workflows/tests.yml` 在每次 push / PR 時於 Python 3.11 與 3.13 上跑上述三個步驟，並把 `results/` 上傳成 artifact；`.github/workflows/after-change.yml` 執行 Review → E2E → Report（BLOCKED 時失敗）。
 
 ## 交付物對照（評分標準 Required Deliverables）
 
-- [x] GitHub Repository：本資料夾（程式、測試、文件、結果）
+- [x] GitHub Repository：本 repo（程式、測試、文件、結果）
 - [ ] Project Management Evidence：Issues / PR / 每位組員 commit（流程見 `docs/execution_plan.md` §4）
 - [ ] Final Report（含 Test Strategy Document 章節，草稿源自 `docs/test_strategy.md`）
 - [ ] Upstream PR 到 jazzband/tablib（Week 14）

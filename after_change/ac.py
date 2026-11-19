@@ -40,7 +40,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FP = HERE.parent                                  # final_project/
+FP = HERE.parent                                  # repo root
 OUR_TESTS = FP / "tests"
 WORK = Path(os.environ.get("AC_WORK", FP / "work" / "ac"))
 RESULTS = FP / "results" / "after_change"

@@ -10,7 +10,7 @@
         "reviewer": {"enum": ["correctness", "completeness", "refactor", "machine"]},
         "category": {"enum": ["correctness", "completeness", "refactor"]},
         "severity": {"enum": ["high", "medium", "low"]},
-        "file": {"type": "string", "description": "path relative to the tablib worktree, or final_project/..."},
+        "file": {"type": "string", "description": "path relative to the tablib worktree, or a path in this repo (tests/..., docs/...)"},
         "line": {"type": "integer"},
         "claim": {"type": "string", "description": "one sentence: what is wrong, for which input"},
         "evidence": {"type": "string", "description": "spec text, evidence.md line, or code quote that supports the claim"},

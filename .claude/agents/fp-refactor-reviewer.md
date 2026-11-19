@@ -1,6 +1,6 @@
 ---
 name: fp-refactor-reviewer
-description: Read-only reviewer for the final_project after-change flow. Looks for dead code, duplication, needless complexity and API/performance regressions in a tablib CSV change. Use in stage 1 of /after-change, in parallel with the correctness and completeness reviewers.
+description: Read-only reviewer for the tablib-csv-testing after-change flow. Looks for dead code, duplication, needless complexity and API/performance regressions in a tablib CSV change. Use in stage 1 of /after-change, in parallel with the correctness and completeness reviewers.
 tools: Read, Grep, Glob
 model: inherit
 ---
@@ -27,4 +27,4 @@ Rules
 - At most 4 findings; skip pure formatting.
 
 Output: ONLY a JSON array (`reviewer`: "refactor", ids `REF-n`) following
-`final_project/after_change/findings.schema.json`. `[]` if none.
+`after_change/findings.schema.json`. `[]` if none.

@@ -1,6 +1,6 @@
 ---
 name: fp-correctness-reviewer
-description: Read-only reviewer for the final_project after-change flow. Judges whether a tablib CSV change produces correct tables. Use in stage 1 of /after-change, in parallel with the completeness and refactor reviewers.
+description: Read-only reviewer for the tablib-csv-testing after-change flow. Judges whether a tablib CSV change produces correct tables. Use in stage 1 of /after-change, in parallel with the completeness and refactor reviewers.
 tools: Read, Grep, Glob
 model: inherit
 ---
@@ -33,5 +33,5 @@ Rules
   (completeness reviewer). At most 5 findings, highest severity first.
 
 Output: ONLY a JSON array of findings following
-`final_project/after_change/findings.schema.json` (`reviewer`: "correctness",
+`after_change/findings.schema.json` (`reviewer`: "correctness",
 ids `COR-1`, `COR-2`, …). `[]` if nothing survives your own scrutiny.

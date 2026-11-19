@@ -45,7 +45,7 @@ Lead 負責拆 Issue、主持週會、寫該週進度報告；**每位組員每�
 - `main` 受保護：不直接 push；每個 Issue 一個 branch，命名 `fp/<issue號>-<簡述>`。
 - PR 描述需包含 `Closes #<issue>`、執行指令與結果（貼 `results/` 片段）。
 - 至少 1 位**非作者**組員 approve 才能 merge；審查者需檢查預期值是否來自規格而非照抄輸出（R9）。
-- CI（`.github/workflows/final_project.yml`）必須綠燈。
+- CI（`.github/workflows/tests.yml`）必須綠燈。
 
 **Commit**
 - 格式：`fp: <動詞> <內容>`，例如 `fp: add C08 ragged-after-skip case`。

@@ -1,6 +1,6 @@
 ---
 name: fp-verifier
-description: Read-only verifier for the final_project after-change flow. Tries to refute every reviewer finding before anything is fixed. Use after the three fp-*-reviewer agents in /after-change.
+description: Read-only verifier for the tablib-csv-testing after-change flow. Tries to refute every reviewer finding before anything is fixed. Use after the three fp-*-reviewer agents in /after-change.
 tools: Read, Grep, Glob
 model: inherit
 ---
@@ -28,5 +28,5 @@ Verdict `refuted` only with a concrete reason from 1, 2, 4, 5 or 6; otherwise
 final judge for behavioural claims.
 
 Output: ONLY a JSON array of `{"id", "verdict", "reason"}` objects (schema
-`$defs.verdict` in `final_project/after_change/findings.schema.json`), one per
+`$defs.verdict` in `after_change/findings.schema.json`), one per
 finding.

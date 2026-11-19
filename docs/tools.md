@@ -15,7 +15,7 @@
 
 ## 依賴放在哪裡
 
-- `final_project/requirements.txt`：pytest、pytest-cov、hypothesis（只在本 repo 使用）。
+- `requirements.txt`：pytest、pytest-cov、hypothesis（只在本 repo 使用）。
 - 送 upstream 的測試（`test_csv_matrix.py` 移植版）**只依賴 tablib + pytest**，不新增任何依賴，降低維護者審查負擔。Hypothesis 測試不送 upstream。
 
 ## 為何不用其他工具

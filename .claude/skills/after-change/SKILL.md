@@ -1,16 +1,16 @@
 ---
 name: after-change
-description: Run the final_project after-change flow (Review with 3 read-only reviewers + verifier, Fix with one editor, E2E on real-world CSV files and a real app) for a tablib change. Use when asked to review/test a tablib PR, branch or patch, e.g. "/after-change pull/647/merge".
+description: Run the tablib-csv-testing after-change flow (Review with 3 read-only reviewers + verifier, Fix with one editor, E2E on real-world CSV files and a real app) for a tablib change. Use when asked to review/test a tablib PR, branch or patch, e.g. "/after-change pull/647/merge".
 ---
 
 # After-change flow for tablib CSV changes
 
 Arguments: `<head-ref or patch> [label] [minimal|full]`.
-Examples: `/after-change pull/647/merge pr647`, `/after-change final_project/mutants/M1_noheader_drops_first_row.patch m1`.
+Examples: `/after-change pull/647/merge pr647`, `/after-change mutants/M1_noheader_drops_first_row.patch m1`.
 
 Run everything from the repo root with the tools interpreter
-(`final_project/work/venv-tools`, created by `final_project/after_change/setup_tools.sh`).
-`AC=final_project/after_change/ac.py`, `R=final_project/results/after_change/<label>`.
+(`work/venv-tools`, created by `after_change/setup_tools.sh`).
+`AC=after_change/ac.py`, `R=results/after_change/<label>`.
 
 ## 0. Prepare
 `python $AC prepare --label <label> --base master --head <ref>`
@@ -38,7 +38,7 @@ If no finding is confirmed, run `check` yourself and skip the fixer.
 
 ## 3. E2E — on the final code only
 `python $AC e2e --label <label> --mode minimal` (this platform). For `full`,
-dispatch `.github/workflows/final_project_after_change.yml` with `mode=full`
+dispatch `.github/workflows/after-change.yml` with `mode=full`
 (adds Windows and macOS runners). Every check is `pass`, `fail`,
 `preexisting` or `not_run`.
 

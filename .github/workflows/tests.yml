@@ -1,10 +1,8 @@
-name: final-project
+name: tests
 
 on:
   push:
-    paths: ["final_project/**", ".github/workflows/final_project.yml"]
   pull_request:
-    paths: ["final_project/**", ".github/workflows/final_project.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,9 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.13"]
-    defaults:
-      run:
-        working-directory: final_project
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,4 +31,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: results-py${{ matrix.python-version }}
-          path: final_project/results/
+          path: results/

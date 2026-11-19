@@ -25,7 +25,7 @@
 | `after_change/equivalent_mutants.json` | 已審查、確認為 equivalent 的 mutant |
 | `.claude/agents/fp-*.md` | 3 個 reviewer、verifier、fixer 的 subagent 定義 |
 | `.claude/skills/after-change/SKILL.md` | 在 Claude Code 中以 `/after-change <ref>` 執行整個流程 |
-| `.github/workflows/final_project_after_change.yml` | CI：evidence、選用的 LLM review、E2E 矩陣、報告 |
+| `.github/workflows/after-change.yml` | CI：evidence、選用的 LLM review、E2E 矩陣、報告 |
 
 ## 四種狀態
 
@@ -73,7 +73,7 @@
 
 - 只有一個 editor（`fp-fixer` 或主 session），避免多個 agent 同時改同一處。
 - 規則：修 root cause、刪除修完後的死碼、每個 confirmed repro 都變成永久測試案例、最後 `ac.py check` **只跑一次**。
-- 修改分兩處：tablib 程式碼 → head worktree（產生 `suggested_fix.patch` 可回饋給 upstream）；我們的測試 → `final_project/tests/`。
+- 修改分兩處：tablib 程式碼 → head worktree（產生 `suggested_fix.patch` 可回饋給 upstream）；我們的測試 → `tests/`。
 - 需要維護者決定的設計問題記為 `deferred`，用 `xfail(strict=True)` 釘住，在報告中列出但不阻擋。
 
 ## Stage 3 · E2E

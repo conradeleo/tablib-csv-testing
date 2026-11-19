@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create final_project/work/venv-tools: test tools, no tablib.
+# Create work/venv-tools: test tools, no tablib.
 set -euo pipefail
 FP="$(cd "$(dirname "$0")/.." && pwd)"
 python3 -m venv "$FP/work/venv-tools"

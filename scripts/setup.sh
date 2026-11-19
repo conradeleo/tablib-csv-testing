@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Clone tablib at the frozen baseline commit and create a venv with test deps.
-# Usage: scripts/setup.sh            (run from final_project/)
+# Usage: scripts/setup.sh            (run from the repo root)
 set -euo pipefail
 BASELINE=b6a75dc
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
