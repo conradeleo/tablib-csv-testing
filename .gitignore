@@ -3,3 +3,11 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 .coverage
+
+
+# only in my local
+# proposal
+/docs/3_proposal.pdf
+
+# personal task list
+/MY_TODO.md

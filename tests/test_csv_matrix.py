@@ -256,6 +256,7 @@ def test_o4_headers_false_keeps_header_as_first_row(text):
     # Header row becomes data row 0 (padding may widen it); data follows.
     assert rows[0][:len(with_hdr.headers)] == tuple(with_hdr.headers)
     assert len(rows) == len(with_hdr) + 1
+    assert rows[1:] == [tuple(row) for row in with_hdr]
 
 
 @pytest.mark.parametrize("eol", ["\n", "\r\n", "\r"], ids=["LF", "CRLF", "CR"])
