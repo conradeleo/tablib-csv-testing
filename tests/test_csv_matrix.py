@@ -279,3 +279,22 @@ def test_longer_row_than_header_is_rejected_before_647():
 def test_padded_headers_keep_every_value_in_dict():
     row = _import("H\nA,B,C\n").dict[0]
     assert sorted(row.values()) == ["A", "B", "C"]
+
+
+# ------------------------------------------------ Q4: skip_lines semantics
+# docs/formats.rst: skip_lines is "the number of lines that should be skipped".
+# import_set counts CSV *records*: a quoted field spanning two physical lines
+# is one record. A user who counts lines in an editor passes 2 here and
+# silently gets the first data row as headers and no data.
+MULTILINE_PREAMBLE = '"Report generated\nby system X"\nid,name\n1,Ann\n'
+
+
+@pytest.mark.characterization
+def test_skip_lines_counts_csv_records_not_physical_lines():
+    assert _table(_import(MULTILINE_PREAMBLE, skip_lines=1)) == (["id", "name"], [("1", "Ann")])
+
+
+@pytest.mark.xfail(strict=True, reason="Q4: docs say skip_lines counts lines; "
+                   "import_set counts CSV records, so the header is lost")
+def test_skip_lines_counts_physical_lines_as_documented():
+    assert _table(_import(MULTILINE_PREAMBLE, skip_lines=2)) == (["id", "name"], [("1", "Ann")])

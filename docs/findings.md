@@ -41,7 +41,7 @@ M3 把補齊條件 `i > 0` 改成 `i > skip_lines`。兩者只在 `0 < i ≤ ski
 | Q1 | 以 `encoding='utf-8'` 讀入 Excel 產生的 CSV 時，UTF‑8 BOM 會留在第一個欄名 | `headers == ['﻿id', ...]`，之後 `dset['id']` 找不到欄 | #18（export 端 utf‑8‑sig，已關閉） |
 | Q2 | `headers=False` 且第一列比後面短 | 拋 `InvalidDimensions`；但後面列較短時會補齊，兩者不對稱 | open PR #647 |
 | Q3 | 資料列比欄名長 | 拋 `InvalidDimensions` | open PR #647 |
-
+| Q4 | `skip_lines` 計算的是 CSV 紀錄而非實體行；跨行的引號欄位只算 1 筆，照文件數行數會把資料列當成欄名且無錯誤 | `skip_lines=2` → headers=`['1','Ann']`、rows=`[]` | docs/formats.rst 第 43 行寫 "lines"；本 repo Issue #3 |
 處理方式：W12 前在 upstream 開 discussion/issue 詢問 Q1 是否屬預期行為；Q2/Q3 等 #647 結論，我們的 upstream PR 不碰。
 
 ## Upstream 重疊檢查（2026-11-11）

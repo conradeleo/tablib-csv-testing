@@ -19,7 +19,7 @@
 | 維度 | 等價類 | 代表案例 |
 |---|---|---|
 | D1 `headers` | V1a `True`（預設）｜V1b `False` | C01 / C02 |
-| D2 `skip_lines` | V2a `0`｜V2b `1..n-1`（還有內容）｜V2c `≥ n`（全部略過） | C01 / C05, C06 / C22, C23 |
+| D2 `skip_lines` | V2a `0`｜V2b `1..n-1`（還有內容）｜V2c `≥ n`（全部略過）｜V2d 略過區含跨行引號欄位 | C01 / C05, C06 / C22, C23 / Q4 tests |
 | D3 列長度 vs 表寬 | V3a 相等｜V3b 較短（補 `''`）｜I3c 較長（`InvalidDimensions`） | C01 / C07, C09 / characterization |
 | D4 空紀錄 | V4a 空行（整列丟棄）｜V4b 欄位全空的列 `,`（保留） | C10 / C11 |
 | D5 欄位內容 | 一般文字｜含分隔符｜含換行｜含跳脫引號｜前後空白｜Unicode｜空字串 | C01 / C12 / C13 / C14 / C18 / C19 / C20 |
