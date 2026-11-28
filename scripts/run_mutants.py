@@ -220,6 +220,7 @@ def experiment(args):
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
         data["error"] = str(exc)
         data["status"] = "error"
+        print(f"Experiment error detail: {exc}", file=sys.stderr, flush=True)
     finally:
         (output / "results.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         (output / "report.md").write_text(render(data), encoding="utf-8")
@@ -236,7 +237,9 @@ def main(argv=None):
     parser.add_argument("--timeout", type=int, default=300, help="maximum seconds per pytest process")
     args = parser.parse_args(argv)
     if Path(args.python).exists():
-        args.python = str(Path(args.python).resolve())
+        # Keep POSIX venv symlinks intact: resolving bin/python would select
+        # the base interpreter, which cannot see the venv's test dependencies.
+        args.python = os.path.abspath(args.python)
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
     if args.output_dir.exists():

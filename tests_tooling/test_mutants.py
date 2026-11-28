@@ -1,11 +1,13 @@
 """Regression tests for trustworthy mutation verdicts; no pytest required."""
 import importlib.util
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+import venv
 from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location("run_mutants", Path(__file__).resolve().parents[1] / "scripts/run_mutants.py")
@@ -134,6 +136,27 @@ class WorktreeTests(unittest.TestCase):
         self.assertEqual(suites.call_count, 2)
         self.assertIn("invalid", (args.output_dir / "results.json").read_text())
         self.assertEqual(runner.git(self.repo, "worktree", "list", "--porcelain").count("worktree "), 1)
+
+
+class InterpreterTests(unittest.TestCase):
+    def test_cli_preserves_virtualenv_interpreter(self):
+        # POSIX venv executables are symlinks. Resolving them selects the base
+        # interpreter and silently loses all packages installed in the venv.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            env_dir = root / "venv"
+            venv.EnvBuilder(with_pip=False, symlinks=os.name != "nt").create(env_dir)
+            python = env_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
+            def check(args):
+                proc = runner.command([args.python, "-c", "import sys; print(sys.prefix)"])
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(Path(proc.stdout.strip()).resolve(), env_dir.resolve())
+                return 0
+
+            with patch.object(runner, "experiment", side_effect=check):
+                self.assertEqual(runner.main(["--python", str(python),
+                                              "--output-dir", str(root / "results")]), 0)
 
 
 if __name__ == "__main__":
