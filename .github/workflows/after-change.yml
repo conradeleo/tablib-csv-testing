@@ -52,6 +52,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with: { python-version: "3.13" }
+      - name: Verify workflow gate regression tests
+        run: python -m unittest discover -s tests_tooling -v
       - run: after_change/setup_tools.sh
       - name: prepare + evidence + verify (machine findings)
         run: |
@@ -110,6 +112,7 @@ jobs:
           $PY after_change/ac.py prepare --label "$LABEL" --base "$BASE_REF" --head "$HEAD_REF" ${HEAD_PATCH:+--head-patch "$HEAD_PATCH"}
           $PY after_change/ac.py e2e --label "$LABEL" --mode "$MODE" --platform-tag "${{ runner.os }}"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: e2e-${{ env.LABEL }}-${{ runner.os }}
           path: results/after_change/${{ env.LABEL }}/e2e-*.json
@@ -130,7 +133,16 @@ jobs:
       - run: |
           python after_change/ac.py report --label "$LABEL" --strict
           cat results/after_change/$LABEL/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Require every dependency job to complete successfully
+        if: always()
+        env:
+          REVIEW_RESULT: ${{ needs.review-evidence.result }}
+          E2E_RESULT: ${{ needs.e2e.result }}
+        run: |
+          test "$REVIEW_RESULT" = success
+          test "$E2E_RESULT" = success
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: report-${{ env.LABEL }}
           path: results/after_change/${{ env.LABEL }}/
