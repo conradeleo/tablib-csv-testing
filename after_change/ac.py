@@ -29,6 +29,7 @@ import argparse
 import ast
 import concurrent.futures as cf
 import datetime as dt
+import hashlib
 import json
 import os
 import platform
@@ -37,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import uuid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -90,6 +92,8 @@ class Run:
     """One label = one (base, head) pair with its own worktrees and sandboxes."""
 
     def __init__(self, label):
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", label):
+            raise ValueError("label must be a simple name, not a path")
         self.label = label
         self.dir = WORK / label
         self.out = RESULTS / label
@@ -125,6 +129,21 @@ class Run:
         return json.loads(p.read_text("utf-8")) if p.exists() else default
 
 
+def file_digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def identity(run):
+    """Tree IDs survive CI's independently-created patch commits; hashes bind tests."""
+    tests = hashlib.sha256()
+    for path in sorted(OUR_TESTS.rglob("*.py")):
+        tests.update(path.relative_to(OUR_TESTS).as_posix().encode())
+        tests.update(path.read_bytes().replace(b"\r\n", b"\n"))
+    return {"base_tree": git("rev-parse", "HEAD^{tree}", cwd=run.wt("base")),
+            "head_tree": git("rev-parse", "HEAD^{tree}", cwd=run.wt("head")),
+            "tests_sha256": tests.hexdigest()}
+
+
 # ---------------------------------------------------------------- prepare
 def repo():
     r = WORK / "tablib"
@@ -145,6 +164,10 @@ def resolve(r, ref):
 
 def cmd_prepare(a):
     run, r = Run(a.label), repo()
+    if run.out.exists():
+        archive = RESULTS / "_archive" / f"{a.label}-{uuid.uuid4().hex[:12]}"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(run.out), str(archive))
     git("fetch", "-q", "origin", cwd=r, check=False)
     for side in SIDES:
         if run.wt(side).exists():
@@ -235,12 +258,39 @@ def side_tests(run, side):
                                 f"ok=compileall.compile_dir(r'{run.wt(side) / 'src'}',quiet=1,legacy=False);"
                                 "d=tablib.Dataset(['a','b'],headers=['x','y']);"
                                 "assert tablib.import_set(d.csv,format='csv').dict==d.dict;sys.exit(0 if ok else 1)"])
-    up_xml, our_xml = ev / f"{side}-upstream.xml", ev / f"{side}-ours.xml"
-    run.py(side, ["-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=",
-                  "--junitxml", up_xml, "tests"], cwd=run.wt(side))
-    run.py(side, ["-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=",
-                  "--rootdir", OUR_TESTS, "--junitxml", our_xml, OUR_TESTS])
-    return {"build": rc_b == 0, "build_log": out_b[-500:], "upstream": junit(up_xml), "ours": junit(our_xml)}
+    suites, records = {}, {}
+    for name in ("upstream", "ours"):
+        path = ev / f"{side}-{name}.xml"
+        path.unlink(missing_ok=True)  # A crashed rerun must never consume old XML.
+        args = ["-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=",
+                "--junitxml", path]
+        args += ["tests"] if name == "upstream" else ["--rootdir", OUR_TESTS, OUR_TESTS]
+        try:
+            rc, log = run.py(side, args, cwd=run.wt(side) if name == "upstream" else None)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            rc, log = -1, str(exc)
+        suites[name], records[name] = test_result(path, rc)
+        records[name]["log"] = log[-2000:]
+        run.save(f"tests-{side}-{name}.log", log)
+    return {"build": rc_b == 0, "build_log": out_b[-500:], **suites, "suites": records}
+
+
+def test_result(path, rc):
+    """Validate runner success independently of individual test outcomes."""
+    cases, reason, errors = {}, "", 0
+    try:
+        cases = junit(path)
+        errors = len(list(ET.parse(path).getroot().iter("error")))
+    except (OSError, ET.ParseError) as exc:
+        reason = f"missing or invalid JUnit XML: {exc}"
+    executed = sum(value is not None for value in cases.values())
+    failed = sum(value is False for value in cases.values())
+    if not reason and (rc not in (0, 1) or not executed or errors or (rc == 1 and not failed)
+                       or (rc == 0 and failed)):
+        reason = f"invalid test run: exit={rc}, executed={executed}, failures={failed}, errors={errors}"
+    return cases, {"status": "error" if reason else "fail" if failed else "pass",
+                   "exit_code": rc, "collected": len(cases), "executed": executed,
+                   "failed": failed, "reason": reason}
 
 
 def nodeid(check_id, wt):
@@ -341,10 +391,12 @@ def diff_coverage(run):
 
 def cmd_evidence(a):
     run = Run(a.label)
+    tag = f"-{a.tag}" if getattr(a, "tag", "") else ""
+    (run.out / f"evidence{tag}.json").unlink(missing_ok=True)
     head_now = git("rev-parse", "HEAD", cwd=run.wt("head"))
     diff = git("diff", run.meta["base_sha"], head_now, cwd=run.wt("head")) + "\n"
     if head_now != run.meta["head_sha"]:
-        run.save(f"diff-{a.tag or 'current'}.patch", diff)
+        run.save(f"diff-{getattr(a, 'tag', '') or 'current'}.patch", diff)
     changed = changed_lines(diff)
     py_changed = [f for f in changed if f.endswith(".py")]
     src_changed = [f for f in py_changed if f.startswith("src/")]
@@ -411,7 +463,8 @@ def cmd_evidence(a):
     evidence = {"meta": dict(run.meta, head_sha_evaluated=head_now), "platform": platform.platform(), "python": platform.python_version(),
                 "changed_files": sorted(changed), "changed_functions": sorted(changed_fns),
                 "checks": checks, "mutation": muts, "diff_coverage": dcov, "lint": lint,
-                "machine_findings": findings}
+                "machine_findings": findings, "test_runs": {s: tests[s]["suites"] for s in SIDES},
+                "identity": identity(run)}
     tag = f"-{a.tag}" if getattr(a, "tag", "") else ""
     run.save(f"evidence{tag}.json", evidence)
     run.save(f"evidence{tag}.md", render_evidence(evidence))
@@ -477,6 +530,8 @@ def run_repro(run, side, repro):
 
 def cmd_verify(a):
     run = Run(a.label)
+    (run.out / "verified.json").unlink(missing_ok=True)
+    (run.out / "verified-meta.json").unlink(missing_ok=True)
     ev = run.load("evidence.json")
     findings = ev["machine_findings"] + run.load("findings.json", [])
     verdicts = {v["id"]: v for v in run.load("verifier.json", [])}
@@ -505,6 +560,8 @@ def cmd_verify(a):
                                  "preexisting" if base_ok is False else "confirmed")
         out.append(rec)
     run.save("verified.json", out)
+    run.save("verified-meta.json", {"evidence_sha256": file_digest(run.out / "evidence.json"),
+                                    "verified_sha256": file_digest(run.out / "verified.json")})
     tally = {}
     for r in out:
         tally[r["status"]] = tally.get(r["status"], 0) + 1
@@ -515,12 +572,15 @@ def cmd_verify(a):
 def cmd_check(a):
     """Stage 2 exit gate: one build + test run on the (fixed) head."""
     run = Run(a.label)
+    (run.out / "check.json").unlink(missing_ok=True)
     head = side_tests(run, "head")
     fails = [k for s in ("upstream", "ours") for k, v in head[s].items() if v is False]
+    errors = [s for s, result in head["suites"].items() if result["status"] == "error"]
+    dirty = bool(git("status", "--porcelain", cwd=run.wt("head")))
     res = {"build": head["build"], "failed_tests": fails,
-           "status": "pass" if head["build"] and not fails else "fail",
+           "status": "incomplete" if errors or dirty else "pass" if head["build"] and not fails else "fail",
            "head_sha": git("rev-parse", "HEAD", cwd=run.wt("head")),
-           "dirty": bool(git("status", "--porcelain", cwd=run.wt("head")))}
+           "dirty": dirty, "suite_errors": errors, "suites": head["suites"], "identity": identity(run)}
     run.save("check.json", res)
     print(f"[check] {a.label}: {res['status']} (failed: {fails or 'none'})")
 
@@ -528,13 +588,21 @@ def cmd_check(a):
 # -------------------------------------------------------------------- e2e
 def fetch_corpus(name, cfg, mode):
     dest = FP / "work" / "corpora" / f"{name}@{cfg['commit'][:7]}"
-    stamp = dest / f".done-{mode}"
+    stamp = dest / f".done-v2-{mode}"
     if stamp.exists():
         return dest
     if not (dest / ".git").exists():
         dest.mkdir(parents=True, exist_ok=True)
         git("init", "-q", cwd=dest)
         git("remote", "add", "origin", cfg["url"], cwd=dest)
+    # `git init` + filtered fetch does not configure a promisor remote like
+    # `git clone --filter` does. Checkout must be able to fetch missing blobs.
+    git("config", "remote.origin.promisor", "true", cwd=dest)
+    git("config", "remote.origin.partialclonefilter", "blob:none", cwd=dest)
+    # Ignore the host's autocrlf default. Explicit corpus .gitattributes still
+    # define the CRLF fixtures; other text files use LF on every platform.
+    git("config", "core.autocrlf", "false", cwd=dest)
+    git("config", "core.eol", "lf", cwd=dest)
     git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", cfg["commit"], cwd=dest)
     if name == "pollock":
         listing = git("ls-tree", "--name-only", cfg["commit"], "polluted_files/csv/", cwd=dest).splitlines()
@@ -553,15 +621,18 @@ def fetch_corpus(name, cfg, mode):
         paths = [p for p in paths if p != ".gitattributes"]
     for i in range(0, len(paths), 200):
         git("-c", "advice.detachedHead=false", "checkout", "-q", cfg["commit"], "--", *paths[i:i + 200], cwd=dest)
+    git("checkout-index", "--all", "--force", cwd=dest)
     stamp.write_text(cfg["commit"])
     return dest
 
 
 def cmd_e2e(a):
     run = Run(a.label)
+    suffix = f"-{a.platform_tag}" if a.platform_tag else ""
+    (run.out / f"e2e{suffix}.json").unlink(missing_ok=True)
     corp_json = HERE / "e2e" / "corpora.json"
     corpora = json.loads(corp_json.read_text())
-    cdir = FP / "work" / "corpora" / "_links"
+    cdir = run.dir / "corpora-links"
     shutil.rmtree(cdir, ignore_errors=True)
     cdir.mkdir(parents=True)
     unavailable = {}
@@ -574,9 +645,14 @@ def cmd_e2e(a):
 
     def side(s):
         out = run.dir / f"e2e-{s}.json"
-        rc, log = run.py(s, [HERE / "e2e" / "run_e2e.py", "--corpora-dir", cdir, "--corpora-json", corp_json,
-                             "--mode", a.mode, "--out", out], timeout=1800)
-        if not out.exists():
+        out.unlink(missing_ok=True)
+        try:
+            rc, log = run.py(s, [HERE / "e2e" / "run_e2e.py", "--corpora-dir", cdir, "--corpora-json", corp_json,
+                                 "--mode", a.mode, "--out", out], timeout=1800)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return {}, str(exc)
+        run.save(f"e2e-{s}.log", log)
+        if rc or not out.exists():
             return {}, log
         return {c["id"]: c for c in json.loads(out.read_text("utf-8"))["checks"]}, log
 
@@ -596,7 +672,10 @@ def cmd_e2e(a):
     for name, why in unavailable.items():
         rows.append({"id": f"{name}/*", "suite": name, "base": None, "head": None, "status": "not_run",
                      "note": "corpus unreachable", "detail_base": "", "detail_head": why})
-    res = {"mode": a.mode, "platform": platform.platform(), "python": platform.python_version(), "checks": rows}
+    res = {"mode": a.mode, "platform": platform.platform(), "platform_system": platform.system(),
+           "python": platform.python_version(), "checks": rows, "identity": identity(run),
+           "runner_complete": bool(base) and bool(head),
+           "dirty": any(bool(git("status", "--porcelain", cwd=run.wt(s))) for s in SIDES)}
     suffix = f"-{a.platform_tag}" if a.platform_tag else ""
     run.save(f"e2e{suffix}.json", res)
     counts = {s: sum(r["status"] == s for r in rows) for s in ("pass", "fail", "preexisting", "not_run")}
@@ -605,15 +684,72 @@ def cmd_e2e(a):
 
 # ----------------------------------------------------------------- report
 STATUSES = ("pass", "fail", "preexisting", "not_run")
+REQUIRED_E2E_SUITES = {"spectrum", "pollock", "downstream"}
+# Only this pinned corpus defect is an accepted exclusion. Network/import
+# failures and new omissions require investigation, not a blanket waiver.
+ALLOWED_E2E_NOT_RUN = {"spectrum/location_coordinates": "corpus defect"}
+
+
+def incomplete_reasons(run, ev, ver, chk, e2es):
+    reasons = []
+    if not ev:
+        reasons.append("evidence.json missing")
+    else:
+        for side in SIDES:
+            runs = ev.get("test_runs", {}).get(side, {})
+            for suite in ("upstream", "ours"):
+                if runs.get(suite, {}).get("status") not in ("pass", "fail"):
+                    reasons.append(f"evidence {side}/{suite} did not execute successfully")
+    if ver is None:
+        reasons.append("verified.json missing (an explicit empty list is valid)")
+    else:
+        meta = run.load("verified-meta.json", {})
+        for file, key in (("evidence.json", "evidence_sha256"), ("verified.json", "verified_sha256")):
+            path = run.out / file
+            if not path.exists() or meta.get(key) != file_digest(path):
+                reasons.append(f"verification not bound to current {file}")
+        if any(f.get("status") in ("unverifiable", "invalid_repro") for f in ver):
+            reasons.append("review includes an unverifiable finding or invalid reproduction")
+    if not chk or chk.get("status") not in ("pass", "fail"):
+        reasons.append("build/test check missing or incomplete")
+    elif chk.get("dirty") or not chk.get("identity"):
+        reasons.append("check has dirty sources or no source/test fingerprint")
+    if chk:
+        for suite in ("upstream", "ours"):
+            result = chk.get("suites", {}).get(suite, {})
+            if result.get("status") not in ("pass", "fail") or not result.get("executed", 0):
+                reasons.append(f"check {suite} did not execute successfully")
+    if not e2es:
+        reasons.append("E2E results missing")
+    for name, e in e2es.items():
+        if not e.get("runner_complete") or e.get("dirty"):
+            reasons.append(f"{name}: runner incomplete or sources dirty")
+        if not e.get("identity") or e.get("identity") != (chk or {}).get("identity"):
+            reasons.append(f"{name}: source/test fingerprint differs from final check")
+        checks = e.get("checks", [])
+        missing = REQUIRED_E2E_SUITES - {c["suite"] for c in checks if c.get("status") in STATUSES}
+        if missing:
+            reasons.append(f"{name}: required suites missing: {', '.join(sorted(missing))}")
+        for c in checks:
+            allowed = ALLOWED_E2E_NOT_RUN.get(c["id"])
+            if c.get("status") not in STATUSES or (c["status"] == "not_run" and
+                    not (allowed and c.get("detail_head", "").startswith(allowed))):
+                reasons.append(f"{name}: required check unavailable: {c['id']}")
+    return reasons
 
 
 def cmd_report(a):
     run = Run(a.label)
     ev = run.load("evidence.json")
-    ver = run.load("verified.json", [])
+    ver = run.load("verified.json")
     chk = run.load("check.json")
     e2es = {p.stem: json.loads(p.read_text("utf-8")) for p in sorted(run.out.glob("e2e*.json"))}
-    m = ev["meta"]
+    incomplete = incomplete_reasons(run, ev, ver, chk, e2es)
+    verification_ran = ver is not None
+    ver = ver or []
+    ev = ev or {"meta": run.meta, "changed_files": []}
+    m = dict(label=a.label, base_ref="unknown", head_ref="unknown", base_sha="unknown", head_sha="unknown")
+    m.update(ev["meta"])
     L = [f"# After-change report — `{m['label']}`", "",
          f"- base: `{m['base_ref']}` @ `{m['base_sha'][:10]}`",
          f"- head: `{m['head_ref']}` @ `{m['head_sha'][:10]}`",
@@ -627,7 +763,7 @@ def cmd_report(a):
             why = f" — _{f['verifier_reason'][:120]}_" if f.get("verifier_reason") else ""
             L.append(f"| {f['id']} | {f['reviewer']} | {f['category']} | {f['severity']} | **{f['status']}** | {claim}{why} |")
     else:
-        L.append("_verify not run_")
+        L.append("_verify completed: no findings_" if verification_ran else "_verify not run_")
     surviving = [f for f in ver if f["status"] == "confirmed"]
     fixes = {x["finding"]: x for x in run.load("fixes.json", [])}
     open_ = [f for f in surviving if fixes.get(f["id"], {}).get("status") not in ("fixed", "deferred")]
@@ -641,7 +777,7 @@ def cmd_report(a):
               + (f" (failed: {', '.join(chk['failed_tests'])})" if chk["failed_tests"] else "")]
         L += [f"- **{x['finding']}** ({x.get('status', 'fixed')}): {x['action']}" for x in fixes.values()]
         after = run.load("evidence-after-fix.json")
-        if after:
+        if after and "mutation" in ev:
             before_mu, after_mu = ev["mutation"]["head"], after["mutation"]["head"]
             if before_mu.get("status") == after_mu.get("status") == "ran":
                 b, c = before_mu["stats"], after_mu["stats"]
@@ -667,16 +803,18 @@ def cmd_report(a):
 
     blocking = len(open_) + sum(r["status"] == "fail" for e in e2es.values() for r in e["checks"])
     blocking += (chk or {}).get("status") == "fail"
-    verdict = "READY" if blocking == 0 and chk and chk["status"] == "pass" else \
-              "BLOCKED" if blocking else "INCOMPLETE (fix/check stage not run)"
+    verdict = "BLOCKED" if blocking else "INCOMPLETE" if incomplete else "READY"
     L += ["## Verdict", "", f"**{verdict}** — blocking items: {blocking}"]
+    if incomplete:
+        L += ["", "Missing or invalid evidence:"] + [f"- {reason}" for reason in incomplete]
     if deferred:
         L += ["", "Deferred to the change's owners (not blocking, must be answered):"]
         L += [f"- **{f['id']}**: {f['claim']}" for f in deferred]
     L.append("")
     path = run.save("report.md", "\n".join(L))
+    run.save("report.json", {"verdict": verdict, "blocking": blocking, "incomplete_reasons": incomplete})
     print(f"[report] {a.label}: {verdict} -> {path}")
-    if getattr(a, "strict", False) and verdict == "BLOCKED":
+    if getattr(a, "strict", False) and verdict != "READY":
         sys.exit(1)
 
 
@@ -702,12 +840,13 @@ def main():
     add("verify", cmd_verify)
     add("check", cmd_check)
     add("e2e", cmd_e2e, **e2e)
-    add("report", cmd_report, **{"--strict": {"action": "store_true", "help": "exit 1 when BLOCKED (CI gate)"}})
+    strict = {"--strict": {"action": "store_true", "help": "exit 1 unless READY (CI gate)"}}
+    add("report", cmd_report, **strict)
 
     def all_(a):
         for fn in (cmd_prepare, cmd_evidence, cmd_verify, cmd_check, cmd_e2e, cmd_report):
             fn(a)
-    add("all", all_, **prep, **e2e)
+    add("all", all_, **prep, **e2e, **strict)
     a = ap.parse_args()
     if a.cmd == "prepare" or a.cmd == "all":
         if not a.head and not a.head_patch:

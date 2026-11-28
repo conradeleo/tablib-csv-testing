@@ -22,6 +22,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Set up tablib @ b6a75dc
         run: ./scripts/setup.sh
+      - name: Regression tests for verification and mutation runners
+        run: python -m unittest discover -s tests_tooling -v
       - name: Baseline (upstream suite + CSV coverage)
         run: ./scripts/run_baseline.sh
       - name: Our tests on unmodified tablib
@@ -29,6 +31,7 @@ jobs:
       - name: Seeded-fault comparison
         run: ./scripts/run_mutants.sh
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: results-py${{ matrix.python-version }}
           path: results/
