@@ -70,7 +70,7 @@ tablib-csv-testing/
 . work/venv/bin/activate
 ./scripts/run_baseline.sh     # → results/baseline_<date>.txt
 python -m pytest tests        # 我們的測試（對未修改的 tablib 應全綠）
-./scripts/run_mutants.sh      # → results/mutation_<date>.md
+./scripts/run_mutants.sh      # → results/mutation_<UTC timestamp>/（每個 mutant 在獨立 worktree 執行）
 ```
 
 ### 對任一變更執行 after-change flow
