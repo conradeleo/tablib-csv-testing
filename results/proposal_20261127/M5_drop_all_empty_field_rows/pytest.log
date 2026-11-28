@@ -1,0 +1,18 @@
+....F.                                                                   [100%]
+================================== FAILURES ===================================
+_____________ test_csv_keeps_empty_fields_but_drops_blank_records _____________
+
+    def test_csv_keeps_empty_fields_but_drops_blank_records():
+        data = tablib.import_set("a,b\n\n,\n1,2\n\n", format="csv")
+        assert data.headers == ["a", "b"]
+>       assert list(data) == [("", ""), ("1", "2")]
+E       AssertionError: assert [('1', '2')] == [('', ''), ('1', '2')]
+E         
+E         At index 0 diff: ('1', '2') != ('', '')
+E         Right contains one more item: ('1', '2')
+E         Use -v to get more diff
+
+..\..\..\..\upstream\tests\test_csv_import_regressions.py:34: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\upstream\tests\test_csv_import_regressions.py::test_csv_keeps_empty_fields_but_drops_blank_records
+1 failed, 5 passed in 0.77s

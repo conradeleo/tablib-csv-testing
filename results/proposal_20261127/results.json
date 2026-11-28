@@ -1,0 +1,127 @@
+{
+  "baseline_sha": "b6a75dcbe01cc42b3fd45ae5005901e2639fa7a7",
+  "python": "3.11.3 (tags/v3.11.3:f3909b8, Apr  4 2023, 23:49:59) [MSC v.1934 64 bit (AMD64)]",
+  "status": "pass",
+  "runs": [
+    {
+      "returncode": 0,
+      "status": "survived",
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "executed tests passed",
+      "name": "baseline",
+      "command": [
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "addopts=",
+        "--junitxml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\results\\proposal_20261127\\baseline\\pytest.xml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\upstream\\tests"
+      ]
+    },
+    {
+      "returncode": 1,
+      "status": "killed",
+      "tests": 6,
+      "passed": 2,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "test failures recorded in JUnit",
+      "name": "M1_noheader_drops_first_row",
+      "command": [
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "addopts=",
+        "--junitxml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\results\\proposal_20261127\\M1_noheader_drops_first_row\\pytest.xml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\upstream\\tests"
+      ]
+    },
+    {
+      "returncode": 1,
+      "status": "killed",
+      "tests": 6,
+      "passed": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "test failures recorded in JUnit",
+      "name": "M2_skip_lines_ignored_without_headers",
+      "command": [
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "addopts=",
+        "--junitxml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\results\\proposal_20261127\\M2_skip_lines_ignored_without_headers\\pytest.xml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\upstream\\tests"
+      ]
+    },
+    {
+      "returncode": 1,
+      "status": "killed",
+      "tests": 6,
+      "passed": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "test failures recorded in JUnit",
+      "name": "M5_drop_all_empty_field_rows",
+      "command": [
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "addopts=",
+        "--junitxml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\results\\proposal_20261127\\M5_drop_all_empty_field_rows\\pytest.xml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\upstream\\tests"
+      ]
+    },
+    {
+      "returncode": 1,
+      "status": "killed",
+      "tests": 6,
+      "passed": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "reason": "test failures recorded in JUnit",
+      "name": "M8_no_padding_after_skip",
+      "command": [
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "addopts=",
+        "--junitxml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\results\\proposal_20261127\\M8_no_padding_after_skip\\pytest.xml",
+        "C:\\Users\\User\\Documents\\Codex\\2026-11-27\\https-github-com-conradeleo-tablib-csv\\work\\project\\upstream\\tests"
+      ]
+    }
+  ]
+}

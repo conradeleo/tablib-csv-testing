@@ -1,0 +1,24 @@
+.F
+================================== FAILURES ===================================
+_________________ test_o1_import_matches_spec[C02-no-header] __________________
+
+text = '1,Ann\n2,Bob\n', kwargs = {'headers': False}, exp_headers = None
+exp_rows = [('1', 'Ann'), ('2', 'Bob')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
+        dset = _import(text, **kwargs)
+        assert dset.headers == exp_headers
+>       assert [tuple(r) for r in dset] == exp_rows
+E       AssertionError: assert [('2', 'Bob')] == [('1', 'Ann'), ('2', 'Bob')]
+E         
+E         At index 0 diff: ('2', 'Bob') != ('1', 'Ann')
+E         Right contains one more item: ('2', 'Bob')
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:169: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\tests\test_csv_matrix.py::test_o1_import_matches_spec[C02-no-header]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed in 1.02s

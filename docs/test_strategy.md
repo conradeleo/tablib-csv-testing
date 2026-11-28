@@ -82,7 +82,7 @@
 | O2 round‑trip | 全部 C01–C25 |
 | O3 differential | 全部 C01–C25 |
 | O4 metamorphic | 使用預設參數的案例 × skip n ∈ {0,1,3}；headers 關係；三種換行 |
-| Hypothesis round‑trip | 300 張隨機表格 × 4 種分隔符 |
+| Hypothesis round‑trip | 最多 300 組表格與分隔符案例；分隔符從 4 種選項取樣 |
 
 ### 5.4 重構既有測試（Week 11）
 upstream `CSVTests` 中 `test_csv_import_set`、`_semicolons`、`_with_spaces`、`_semicolon_with_spaces`、`_with_newlines` 五個測試結構相同（建資料 → 匯出 → 匯入 → 比字串），差別只在資料與分隔符；將它們收斂成一個 `@pytest.mark.parametrize` 測試，並把比對對象從「CSV 字串」改成「欄名＋資料」，以免同一個錯誤同時影響匯出與比對而互相抵銷。

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="0.954" timestamp="2026-11-27T19:45:37.971010+08:00" hostname="pomelotea"><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C01-header-basic]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C02-no-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C03-no-header-single-row]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C04-header-only]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C05-skip-1-with-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C06-skip-2-no-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C07-ragged-short-row-padded]" time="0.001"><failure message="AssertionError: assert [('1', '2', N...3', '4', '5')] == [('1', '2', '...3', '4', '5')]&#10;  &#10;  At index 0 diff: ('1', '2', None) != ('1', '2', '')&#10;  Use -v to get more diff">text = 'a,b,c\n1,2\n3,4,5\n', kwargs = {}, exp_headers = ['a', 'b', 'c']
+exp_rows = [('1', '2', ''), ('3', '4', '5')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
+        dset = _import(text, **kwargs)
+        assert dset.headers == exp_headers
+&gt;       assert [tuple(r) for r in dset] == exp_rows
+E       AssertionError: assert [('1', '2', N...3', '4', '5')] == [('1', '2', '...3', '4', '5')]
+E         
+E         At index 0 diff: ('1', '2', None) != ('1', '2', '')
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:169: AssertionError</failure></testcase></testsuite></testsuites>

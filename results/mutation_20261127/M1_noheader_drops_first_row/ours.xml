@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="1.032" timestamp="2026-11-27T19:45:23.599693+08:00" hostname="pomelotea"><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C01-header-basic]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C02-no-header]" time="0.001"><failure message="AssertionError: assert [('2', 'Bob')] == [('1', 'Ann'), ('2', 'Bob')]&#10;  &#10;  At index 0 diff: ('2', 'Bob') != ('1', 'Ann')&#10;  Right contains one more item: ('2', 'Bob')&#10;  Use -v to get more diff">text = '1,Ann\n2,Bob\n', kwargs = {'headers': False}, exp_headers = None
+exp_rows = [('1', 'Ann'), ('2', 'Bob')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
+        dset = _import(text, **kwargs)
+        assert dset.headers == exp_headers
+&gt;       assert [tuple(r) for r in dset] == exp_rows
+E       AssertionError: assert [('2', 'Bob')] == [('1', 'Ann'), ('2', 'Bob')]
+E         
+E         At index 0 diff: ('2', 'Bob') != ('1', 'Ann')
+E         Right contains one more item: ('2', 'Bob')
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:169: AssertionError</failure></testcase></testsuite></testsuites>

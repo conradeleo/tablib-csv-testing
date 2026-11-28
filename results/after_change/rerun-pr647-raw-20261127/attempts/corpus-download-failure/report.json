@@ -1,0 +1,33 @@
+{
+ "verdict": "BLOCKED",
+ "blocking": 5,
+ "incomplete_reasons": [
+  "e2e: required suites missing: spectrum",
+  "e2e: required check unavailable: pollock/file_double_trailing_newline",
+  "e2e: required check unavailable: pollock/file_escape_char_0x5C",
+  "e2e: required check unavailable: pollock/file_field_delimiter_0x2C_0x20",
+  "e2e: required check unavailable: pollock/file_field_delimiter_0x3B",
+  "e2e: required check unavailable: pollock/file_field_delimiter_0x9",
+  "e2e: required check unavailable: pollock/file_header_multirow_2",
+  "e2e: required check unavailable: pollock/file_header_only",
+  "e2e: required check unavailable: pollock/file_multitable_same",
+  "e2e: required check unavailable: pollock/file_no_header",
+  "e2e: required check unavailable: pollock/file_no_payload",
+  "e2e: required check unavailable: pollock/file_no_trailing_newline",
+  "e2e: required check unavailable: pollock/file_one_data_row",
+  "e2e: required check unavailable: pollock/file_preamble",
+  "e2e: required check unavailable: pollock/file_quotation_char_0x27",
+  "e2e: required check unavailable: pollock/file_record_delimiter_0xA",
+  "e2e: required check unavailable: pollock/file_record_delimiter_0xD",
+  "e2e: required check unavailable: pollock/row_extra_quote1_col3",
+  "e2e: required check unavailable: pollock/row_field_delimiter_5_0x20",
+  "e2e: required check unavailable: pollock/row_less_sep_row0_col1",
+  "e2e: required check unavailable: pollock/row_less_sep_row5_col8",
+  "e2e: required check unavailable: pollock/row_more_sep_row0_col1",
+  "e2e: required check unavailable: pollock/row_more_sep_row5_col1",
+  "e2e: required check unavailable: pollock/row_more_sep_row5_col8",
+  "e2e: required check unavailable: pollock/source",
+  "e2e: required check unavailable: csv_spectrum/*",
+  "e2e: required check unavailable: pollock/*"
+ ]
+}

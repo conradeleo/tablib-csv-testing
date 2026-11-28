@@ -1,5 +1,7 @@
 # After-change flow：Review → Fix → E2E
 
+> 2026-11-27：新增必要證據檢查、verified-meta.json 與來源指紋。strict 模式僅 READY 可 exit 0；缺少必要資料為 INCOMPLETE。最新實跑與命令見 [本次改動](../README_CHANGES.md)。下方 2026-11-17 實驗為歷史紀錄。
+
 每當 tablib 的 CSV 程式碼有變更（upstream PR、我們自己的修改、或是 master 往前走），用同一套流程判斷「這個變更能不能進」。設計來自課堂投影片 *Review, fix, then test the final code*，並依本專題的情況具體化。
 
 ```
@@ -14,7 +16,7 @@
                   3 · E2E（最終程式碼；真實檔案 + 真實應用；base vs head）
                                     │
                                     ▼
-                               report.md → READY / BLOCKED
+                               report.md → READY / BLOCKED / INCOMPLETE
 ```
 
 | 檔案 | 用途 |

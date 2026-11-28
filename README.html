@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final Project — 強化 Tablib 的 CSV 匯入與匯出測試</title><style>
+:root { color-scheme: light; font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; color:#223249; background:#f3f5f8; }
+body { margin:0; line-height:1.85; font-size:17px; }
+nav { background:#152b46; color:white; padding:16px max(24px,calc((100% - 1040px)/2)); font-size:14px; }
+nav a { color:#d9edff; margin-right:24px; white-space:nowrap; }
+main { max-width:1040px; margin:32px auto; padding:48px 56px; box-sizing:border-box; background:white; border-radius:12px; box-shadow:0 5px 24px #16314c0a; }
+h1 { font-size:30px; line-height:1.4; color:#123154; margin-top:0; }
+h2 { font-size:23px; line-height:1.5; margin-top:2.2em; padding-bottom:8px; border-bottom:2px solid #e3edf5; color:#173d65; }
+h3 { font-size:19px; color:#254a71; margin-top:1.8em; }
+p { margin:1em 0; } a { color:#145c9b; text-underline-offset:3px; overflow-wrap:anywhere; }
+table { border-collapse:collapse; width:100%; font-size:15px; margin:24px 0; }
+th,td { padding:12px 14px; border:1px solid #dce4ec; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+th { background:#eaf1f7; color:#123154; } tr:nth-child(even) td { background:#fafbfd; }
+pre { padding:18px; border-radius:8px; background:#14283d; color:#edf5ff; font-size:14px; overflow-x:auto; line-height:1.65; }
+code { font-family:Consolas,monospace; font-size:.88em; } p code,td code,li code { background:#eef3f8; padding:2px 4px; border-radius:3px; overflow-wrap:anywhere; }
+blockquote { margin:22px 0; padding:4px 20px; border-left:4px solid #3d8cbb; background:#f1f7fb; }
+.meta { color:#5e7184; font-size:14px; margin-bottom:28px; }
+.toc { border:1px solid #dae4ee; background:#f7fafc; padding:16px 24px; border-radius:8px; font-size:15px; }
+.toc ul { padding-left:22px; margin:4px 0; } .toc a { text-decoration:none; }
+@media(max-width:760px) { main { margin:0; padding:26px 18px; border-radius:0; } body {font-size:16px;} h1{font-size:26px;} table{font-size:13px;} th,td{padding:8px;} }
+@media print { body{background:white;font-size:11pt;} main{box-shadow:none;margin:0;padding:0;max-width:none;} nav,.toc{display:none;} h2,h3{break-after:avoid;} tr,pre{break-inside:avoid;} a{color:inherit;} pre{white-space:pre-wrap;background:#f5f5f5;color:black;} }
+</style></head><body><nav><a href="docs/project_report.html">專案報告</a><a href="README_CHANGES.html">本次改動</a><a href="docs/demo.html">Demo</a><a href="docs/upstream_pr.html">PR 草稿</a></nav><main><div class="meta">Tablib CSV Testing · 2026-11-27 · Windows / Python 3.11 實測</div><div class="toc">
+<ul>
+<li><a href="#final-project-tablib-csv">Final Project — 強化 Tablib 的 CSV 匯入與匯出測試</a><ul>
+<li><a href="#_1">一句話目標</a></li>
+<li><a href="#2026-11-27">2026-11-27 更新</a></li>
+<li><a href="#week-102026-11-11">歷史量測結果（Week 10，2026-11-11）</a></li>
+<li><a href="#_2">文件導覽</a></li>
+<li><a href="#_3">目錄結構</a></li>
+<li><a href="#_4">如何重現</a><ul>
+<li><a href="#after-change-flow">對任一變更執行 after-change flow</a></li>
+</ul>
+</li>
+<li><a href="#required-deliverables">交付物對照（評分標準 Required Deliverables）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h1 id="final-project-tablib-csv">Final Project — 強化 Tablib 的 CSV 匯入與匯出測試</h1>
+<blockquote>
+<p>本 repo 由 <code>conradeleo/2026_test</code> 的 <code>final_project/</code> 資料夾拆出（2026-11-19），保留原 commit 歷史；包含原 PR #1 的 after-change 流程與簡報。</p>
+</blockquote>
+<p>軟體測試期末專題｜<strong>Category 1 — Open Source Testing Contribution</strong>｜組別 3</p>
+<table>
+<thead>
+<tr>
+<th>組員</th>
+<th>學號</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陳宥翔</td>
+<td>314551089</td>
+</tr>
+<tr>
+<td>陳宥丞</td>
+<td>315551160</td>
+</tr>
+<tr>
+<td>陳重光</td>
+<td>314552022</td>
+</tr>
+</tbody>
+</table>
+<p>受測專案：<a href="https://github.com/jazzband/tablib">jazzband/tablib</a>，基準 commit <strong><code>b6a75dc</code></strong>（<code>ci: require approval for Jazzband uploads (#718)</code>）
+受測單元：<code>src/tablib/formats/_csv.py</code>（<code>CSVFormat.import_set</code> / <code>export_set</code> / <code>export_stream_set</code>）</p>
+<h2 id="_1">一句話目標</h2>
+<p>CSV「讀得進來」不等於「讀對了」。我們用<strong>有明確權威來源的 oracle</strong> 檢查匯入後的欄名與資料，以及「匯出再讀回」是否不變，並用<strong>刻意植入錯誤（seeded faults）</strong>量化補測前後能抓到的錯誤數。</p>
+<h2 id="2026-11-27">2026-11-27 更新</h2>
+<p>已修正驗證流程與 mutation runner 的假成功判定，並完成 Windows/Python 3.11 實跑。上游 188 passed、1 skipped；本專題 154 passed、13 skipped、1 xfailed；工具回歸測試 39 passed。排除等價 M3 後，手工 mutation 偵測率重現為 3/7 → 7/7。</p>
+<ul>
+<li>第一次接觸：閱讀 <a href="docs/project_report.html">整體專案報告</a> 或 <a href="docs/project_report.html">HTML 閱讀版</a>。</li>
+<li>本次修改與重現命令：<a href="README_CHANGES.html">README_CHANGES</a>。</li>
+<li>最新證據：<a href="results/mutation_20261127/report.md">mutation</a>、<a href="results/after_change/rerun-pr647-raw-20261127/report.md">PR 原始快照</a>、<a href="results/after_change/rerun-pr647-fixed-20261127/report.md">修補後</a>。</li>
+<li>交付準備：<a href="docs/upstream_pr.html">upstream PR 草稿</a>、<a href="docs/demo.html">Demo</a>。PR 尚未提交。</li>
+</ul>
+<p>以下 Week 10 結果與原交付物清單保留作歷史脈絡，不代表本次測試數或新的 upstream 接受狀態。</p>
+<h2 id="week-102026-11-11">歷史量測結果（Week 10，2026-11-11）</h2>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>補測前（upstream 原有 19 個 CSV 測試）</th>
+<th>補測後（+ 本專題測試）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_csv.py</code> branch coverage</td>
+<td><strong>100 %</strong></td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>植入錯誤被抓到</td>
+<td><strong>3 / 8</strong></td>
+<td><strong>7 / 8</strong>（剩下 1 個是 equivalent mutant）</td>
+</tr>
+<tr>
+<td>測試數</td>
+<td>19</td>
+<td>19 + 136</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>重點：覆蓋率早已 100 %，但「<code>headers=False</code> 會吃掉第一筆資料」這種錯誤原本完全抓不到。覆蓋率只證明程式碼被執行過，不證明結果被檢查過——這就是本專題要補的洞。詳見 <a href="results/"><code>results/</code></a> 與 <a href="docs/findings.md"><code>docs/findings.md</code></a>。</p>
+</blockquote>
+<h2 id="_2">文件導覽</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>內容</th>
+<th>對應評分項目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs/execution_plan.md"><code>docs/execution_plan.md</code></a></td>
+<td>第 9–16 週執行計畫、分工、Issue/PR 流程、每週進度報告</td>
+<td>Project Execution &amp; Collaboration 18 %</td>
+</tr>
+<tr>
+<td><a href="docs/test_strategy.md"><code>docs/test_strategy.md</code></a></td>
+<td><strong>Test Strategy Document</strong>：等價類劃分、邊界值、風險評估、測試案例設計</td>
+<td>Report（Test Strategy 必備章節）</td>
+</tr>
+<tr>
+<td><a href="docs/oracles.md"><code>docs/oracles.md</code></a></td>
+<td>四種 oracle（spec / round-trip / differential / metamorphic）與其權威來源</td>
+<td>Technical Depth 25 %</td>
+</tr>
+<tr>
+<td><a href="docs/tools.md"><code>docs/tools.md</code></a></td>
+<td>工具選擇與用途：tox、pytest、pytest-cov、Hypothesis、seeded faults、mutmut、GitHub Actions</td>
+<td>Technical Depth 25 %</td>
+</tr>
+<tr>
+<td><a href="docs/findings.md"><code>docs/findings.md</code></a></td>
+<td>基準測試觀察、已發現的行為疑點、與 upstream 現有 PR 的關係</td>
+<td>Impact &amp; Challenge 10 %</td>
+</tr>
+<tr>
+<td><a href="docs/after_change_flow.md"><code>docs/after_change_flow.md</code></a></td>
+<td><strong>After-change flow</strong>：Review（3 reviewers + verifier）→ Fix（單一 editor）→ E2E（真實 CSV 語料 + 真實應用），四種狀態 pass/fail/preexisting/not_run</td>
+<td>Technical Depth、Impact</td>
+</tr>
+<tr>
+<td><a href="progress/"><code>progress/</code></a></td>
+<td>每週進度報告（Week 9–15）</td>
+<td>Progress Report</td>
+</tr>
+<tr>
+<td><a href="slides/progress_20261117.md"><code>slides/progress_20261117.md</code></a>（<a href="slides/progress_20261117.pdf">PDF</a>）</td>
+<td>進度簡報：所有檔案、已解決的問題、剩下給組員的工作 A–K</td>
+<td>Demo、組內分工</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">目錄結構</h2>
+<pre><code>tablib-csv-testing/
+├── README.md
+├── requirements.txt          # pytest, pytest-cov, hypothesis
+├── docs/                     # 計畫與策略文件
+├── tests/
+│   ├── test_csv_matrix.py    # 32 個案例 × 4 種 oracle（可直接移植到 upstream）
+│   ├── test_csv_properties.py# Hypothesis 隨機表格 round-trip（僅留在本 repo）
+│   └── conftest.py
+├── mutants/                  # M1–M8 植入錯誤 patch（實驗分支用）
+├── after_change/             # Review → Fix → E2E 流程（ac.py、E2E 語料設定、finding schema）
+├── scripts/
+│   ├── setup.sh              # clone tablib@b6a75dc + venv
+│   ├── run_baseline.sh       # upstream 全套測試 + CSV branch coverage
+│   └── run_mutants.sh        # 每個 mutant：原測試 vs 原測試+我們的測試
+├── results/                  # 每次執行的輸出（commit 進來當證據）
+├── progress/                 # 週報
+├── slides/                   # 進度簡報（Marp Markdown + PDF）
+└── work/                     # (gitignored) tablib checkout 與 venv
+</code></pre>
+<h2 id="_4">如何重現</h2>
+<pre><code class="language-bash">./scripts/setup.sh            # 下載 tablib 並固定在 b6a75dc
+. work/venv/bin/activate
+./scripts/run_baseline.sh     # → results/baseline_&lt;date&gt;.txt
+python -m pytest tests        # 我們的測試（對未修改的 tablib 應全綠）
+./scripts/run_mutants.sh      # → results/mutation_&lt;date&gt;.md
+</code></pre>
+<h3 id="after-change-flow">對任一變更執行 after-change flow</h3>
+<pre><code class="language-bash">./after_change/setup_tools.sh &amp;&amp; . work/venv-tools/bin/activate   # 工具環境（不含 tablib）
+python after_change/ac.py all --label pr647 --head pull/647/merge  # machine-only：evidence→verify→check→E2E→report
+# 含 LLM reviewers / verifier / fixer：在 Claude Code 中執行 /after-change pull/647/merge pr647
+</code></pre>
+<p>結果在 <code>results/after_change/&lt;label&gt;/report.md</code>。已執行：<a href="results/after_change/pr647/report.md">PR #647</a>（READY，找到並修正 1 個 bug、1 個待維護者決定）、<a href="results/after_change/m1/report.md">植入錯誤 M1</a>（BLOCKED）。</p>
+<p>CI：<code>.github/workflows/tests.yml</code> 在每次 push / PR 時於 Python 3.11 與 3.13 上跑上述三個步驟，並把 <code>results/</code> 上傳成 artifact；<code>.github/workflows/after-change.yml</code> 執行 Review → E2E → Report（strict 模式在 BLOCKED 或 INCOMPLETE 時失敗）。</p>
+<h2 id="required-deliverables">交付物對照（評分標準 Required Deliverables）</h2>
+<ul>
+<li>[x] GitHub Repository：本 repo（程式、測試、文件、結果）</li>
+<li>[ ] Project Management Evidence：Issues / PR / 每位組員 commit（流程見 <code>docs/execution_plan.md</code> §4）</li>
+<li>[ ] Final Report（含 Test Strategy Document 章節，草稿源自 <code>docs/test_strategy.md</code>）</li>
+<li>[ ] Upstream PR 到 jazzband/tablib（Week 14）</li>
+<li>[ ] Demo（Week 16）</li>
+</ul></main></body></html>

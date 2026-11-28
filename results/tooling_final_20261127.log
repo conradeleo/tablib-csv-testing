@@ -1,0 +1,47 @@
+Experiment error: C:\Users\User\AppData\Local\Temp\tmpx4wp0hux\project\result
+M1: upstream=invalid, combined=invalid
+Experiment fail: C:\Users\User\AppData\Local\Temp\tmphnmrtf9i\project\result
+test_actual_e2e_regression_blocks (test_ac.GateTests.test_actual_e2e_regression_blocks) ... ok
+test_all_exposes_strict_option (test_ac.GateTests.test_all_exposes_strict_option) ... ok
+test_allowlist_accepts_only_known_corpus_defect (test_ac.GateTests.test_allowlist_accepts_only_known_corpus_defect) ... ok
+test_collection_error_is_not_success (test_ac.GateTests.test_collection_error_is_not_success) ... ok
+test_complete_run_with_explicit_empty_verification_is_ready (test_ac.GateTests.test_complete_run_with_explicit_empty_verification_is_ready) ... ok
+test_empty_and_all_skipped_are_errors (test_ac.GateTests.test_empty_and_all_skipped_are_errors) ... ok
+test_failed_pytest_removes_old_xml_and_check_is_incomplete (test_ac.GateTests.test_failed_pytest_removes_old_xml_and_check_is_incomplete) ... ok
+test_internal_error_cannot_be_test_failure (test_ac.GateTests.test_internal_error_cannot_be_test_failure) ... ok
+test_interrupted_run_cannot_pass_with_partial_xml (test_ac.GateTests.test_interrupted_run_cannot_pass_with_partial_xml) ... ok
+test_labels_cannot_escape_workspace (test_ac.GateTests.test_labels_cannot_escape_workspace) ... ok
+test_malformed_xml_is_error (test_ac.GateTests.test_malformed_xml_is_error) ... ok
+test_missing_check_is_incomplete_and_strict_fails (test_ac.GateTests.test_missing_check_is_incomplete_and_strict_fails) ... ok
+test_missing_e2e_is_incomplete (test_ac.GateTests.test_missing_e2e_is_incomplete) ... ok
+test_missing_report_is_error_even_exit_zero (test_ac.GateTests.test_missing_report_is_error_even_exit_zero) ... ok
+test_missing_required_suite_is_incomplete (test_ac.GateTests.test_missing_required_suite_is_incomplete) ... ok
+test_missing_verification_is_incomplete (test_ac.GateTests.test_missing_verification_is_incomplete) ... ok
+test_pytest_failure_is_not_infrastructure_error (test_ac.GateTests.test_pytest_failure_is_not_infrastructure_error) ... ok
+test_report_without_any_artifacts_is_incomplete (test_ac.GateTests.test_report_without_any_artifacts_is_incomplete) ... ok
+test_stale_e2e_identity_is_incomplete (test_ac.GateTests.test_stale_e2e_identity_is_incomplete) ... ok
+test_stale_verification_is_incomplete (test_ac.GateTests.test_stale_verification_is_incomplete) ... ok
+test_unavailable_required_check_is_incomplete (test_ac.GateTests.test_unavailable_required_check_is_incomplete) ... ok
+test_checkout_preserves_lf_and_explicit_crlf_fixtures (test_corpus.CorpusTests.test_checkout_preserves_lf_and_explicit_crlf_fixtures) ... ok
+test_identity_ignores_only_checkout_line_ending_conversion (test_corpus.CorpusTests.test_identity_ignores_only_checkout_line_ending_conversion) ... ok
+test_assertion_failure_is_kill (test_mutants.ClassificationTests.test_assertion_failure_is_kill) ... ok
+test_collection_error_is_not_kill (test_mutants.ClassificationTests.test_collection_error_is_not_kill) ... ok
+test_combined_infrastructure_error_is_not_hidden_by_kill (test_mutants.ClassificationTests.test_combined_infrastructure_error_is_not_hidden_by_kill) ... ok
+test_equivalent_marker_requires_reviewed_patch (test_mutants.ClassificationTests.test_equivalent_marker_requires_reviewed_patch) ... ok
+test_exit_code_must_agree_with_report (test_mutants.ClassificationTests.test_exit_code_must_agree_with_report) ... ok
+test_malformed_xml_is_error (test_mutants.ClassificationTests.test_malformed_xml_is_error) ... ok
+test_mixed_failure_and_teardown_error_is_error (test_mutants.ClassificationTests.test_mixed_failure_and_teardown_error_is_error) ... ok
+test_no_executed_tests_is_error (test_mutants.ClassificationTests.test_no_executed_tests_is_error) ... ok
+test_pass_with_expected_skip_survives (test_mutants.ClassificationTests.test_pass_with_expected_skip_survives) ... ok
+test_previous_junit_removed_before_startup_failure (test_mutants.ClassificationTests.test_previous_junit_removed_before_startup_failure) ... ok
+test_startup_failure_is_error (test_mutants.ClassificationTests.test_startup_failure_is_error) ... ok
+test_timeout_overrides_partial_results (test_mutants.ClassificationTests.test_timeout_overrides_partial_results) ... ok
+test_exception_cleans_only_owned_worktree (test_mutants.WorktreeTests.test_exception_cleans_only_owned_worktree) ... ok
+test_failed_baseline_stops_before_mutations (test_mutants.WorktreeTests.test_failed_baseline_stops_before_mutations) ... ok
+test_invalid_patch_fails_experiment_and_skips_mutant_suites (test_mutants.WorktreeTests.test_invalid_patch_fails_experiment_and_skips_mutant_suites) ... ok
+test_invalid_patch_is_recorded_without_touching_original (test_mutants.WorktreeTests.test_invalid_patch_is_recorded_without_touching_original) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.677s
+
+OK

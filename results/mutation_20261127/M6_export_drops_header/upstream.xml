@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="1.224" timestamp="2026-11-27T19:45:43.655644+08:00" hostname="pomelotea"><testcase classname="tests.test_tablib.CSVTests" name="test_csv_column_delete" time="0.001" /><testcase classname="tests.test_tablib.CSVTests" name="test_csv_column_select" time="0.001"><failure message="AssertionError: Lists differ: ['John', 'George', 'Thomas'] != ['George', 'Thomas']&#10;&#10;First differing element 0:&#10;'John'&#10;'George'&#10;&#10;First list contains 1 additional elements.&#10;First extra element 2:&#10;'Thomas'&#10;&#10;- ['John', 'George', 'Thomas']&#10;?  --------&#10;&#10;+ ['George', 'Thomas']">self = &lt;test_tablib.CSVTests testMethod=test_csv_column_select&gt;
+
+    def test_csv_column_select(self):
+        """Build up a CSV and test selecting a column"""
+    
+        data = tablib.Dataset()
+        data.csv = self.founders.csv
+    
+        headers = data.headers
+        self.assertIsInstance(headers[0], str)
+    
+        orig_first_name = self.founders[self.headers[0]]
+        csv_first_name = data[headers[0]]
+&gt;       self.assertEqual(orig_first_name, csv_first_name)
+E       AssertionError: Lists differ: ['John', 'George', 'Thomas'] != ['George', 'Thomas']
+E       
+E       First differing element 0:
+E       'John'
+E       'George'
+E       
+E       First list contains 1 additional elements.
+E       First extra element 2:
+E       'Thomas'
+E       
+E       - ['John', 'George', 'Thomas']
+E       ?  --------
+E       
+E       + ['George', 'Thomas']
+
+tests\test_tablib.py:1142: AssertionError</failure></testcase></testsuite></testsuites>

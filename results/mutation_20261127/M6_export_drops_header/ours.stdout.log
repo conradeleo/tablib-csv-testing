@@ -1,0 +1,26 @@
+............................ssssF
+================================== FAILURES ===================================
+__________ test_o2_export_then_reimport_is_stable[C01-header-basic] ___________
+
+text = 'id,name\n1,Ann\n2,Bob\n', kwargs = {}, exp_headers = ['id', 'name']
+exp_rows = [('1', 'Ann'), ('2', 'Bob')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o2_export_then_reimport_is_stable(text, kwargs, exp_headers, exp_rows):
+        first = _import(text, **kwargs)
+        delimiter = kwargs.get("delimiter", ",")
+        exported = first.export("csv", delimiter=delimiter)
+        second = _import(exported, headers=exp_headers is not None,
+                         delimiter=delimiter)
+>       assert _table(second) == _table(first)
+E       AssertionError: assert (['1', 'Ann'], [('2', 'Bob')]) == (['id', 'name...('2', 'Bob')])
+E         
+E         At index 0 diff: ['1', 'Ann'] != ['id', 'name']
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:188: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\tests\test_csv_matrix.py::test_o2_export_then_reimport_is_stable[C01-header-basic]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 28 passed, 4 skipped in 0.95s

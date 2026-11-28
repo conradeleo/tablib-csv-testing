@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="0.924" timestamp="2026-11-27T19:45:41.950601+08:00" hostname="pomelotea"><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C01-header-basic]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C02-no-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C03-no-header-single-row]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C04-header-only]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C05-skip-1-with-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C06-skip-2-no-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C07-ragged-short-row-padded]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C08-ragged-first-row-after-skip]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C09-ragged-no-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C10-blank-lines-dropped]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C11-row-of-empty-fields-kept]" time="0.001"><failure message="AssertionError: assert [('1', '2')] == [('', ''), ('1', '2')]&#10;  &#10;  At index 0 diff: ('1', '2') != ('', '')&#10;  Right contains one more item: ('1', '2')&#10;  Use -v to get more diff">text = 'a,b\n,\n1,2\n', kwargs = {}, exp_headers = ['a', 'b']
+exp_rows = [('', ''), ('1', '2')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
+        dset = _import(text, **kwargs)
+        assert dset.headers == exp_headers
+&gt;       assert [tuple(r) for r in dset] == exp_rows
+E       AssertionError: assert [('1', '2')] == [('', ''), ('1', '2')]
+E         
+E         At index 0 diff: ('1', '2') != ('', '')
+E         Right contains one more item: ('1', '2')
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:169: AssertionError</failure></testcase></testsuite></testsuites>

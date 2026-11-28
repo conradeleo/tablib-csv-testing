@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="0.909" timestamp="2026-11-27T19:45:28.230763+08:00" hostname="pomelotea"><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C01-header-basic]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C02-no-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C03-no-header-single-row]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C04-header-only]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C05-skip-1-with-header]" time="0.001" /><testcase classname="test_csv_matrix" name="test_o1_import_matches_spec[C06-skip-2-no-header]" time="0.001"><failure message="tablib.exceptions.InvalidDimensions">text = 'title\n\n1,Ann\n2,Bob\n', kwargs = {'skip_lines': 2, 'headers': False}
+exp_headers = None, exp_rows = [('1', 'Ann'), ('2', 'Bob')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
+&gt;       dset = _import(text, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\..\tests\test_csv_matrix.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\tests\test_csv_matrix.py:156: in _import
+    return tablib.import_set(text, format="csv", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tablib\core.py:957: in import_set
+    return Dataset().load(stream, format, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tablib\core.py:429: in load
+    fmt.import_set(self, stream, **kwargs)
+src\tablib\formats\_csv.py:54: in import_set
+    dset.append(row)
+src\tablib\core.py:487: in append
+    self.rpush(row, tags)
+src\tablib\core.py:473: in rpush
+    self.insert(self.height, row=row, tags=tags)
+src\tablib\core.py:461: in insert
+    self._validate(row)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;dataset object&gt;, row = ['1', 'Ann'], col = None, safety = False
+
+    def _validate(self, row=None, col=None, safety=False):
+        """Assures size of every row in dataset is of proper proportions."""
+        if row:
+            if self.width:
+                is_valid = (
+                    len(row) == self.width or
+                    len(row) == (self.width - len(self._dynamic_columns))
+                )
+            else:
+                is_valid = True
+        elif col:
+            if len(col) &lt; 1:
+                is_valid = True
+            else:
+                is_valid = (len(col) == self.height) if self.height else True
+        else:
+            is_valid = all(len(x) == self.width for x in self._data)
+    
+        if is_valid:
+            return True
+        else:
+            if not safety:
+&gt;               raise InvalidDimensions
+E               tablib.exceptions.InvalidDimensions
+
+src\tablib\core.py:278: InvalidDimensions</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,43 @@
+..........F
+================================== FAILURES ===================================
+_____________________ CSVTests.test_csv_import_set_ragged _____________________
+
+self = <test_tablib.CSVTests testMethod=test_csv_import_set_ragged>
+
+    def test_csv_import_set_ragged(self):
+        """Import CSV set when not all rows have the same length."""
+        csv_text = (
+            "H1,H2,H3\n"
+            "A,B\n"
+            "C,D,E\n"
+            "\n"
+            "F\n"
+        )
+        dataset = tablib.import_set(csv_text, format="csv")
+>       self.assertEqual(
+            str(dataset),
+            'H1|H2|H3\n'
+            '--|--|--\n'
+            'A |B |  \n'
+            'C |D |E \n'
+            'F |  |  '
+        )
+E       AssertionError: 'H1|H2  |H3  \n--|----|----\nA |B   |None\nC |D   |E   \nF |None|None' != 'H1|H2|H3\n--|--|--\nA |B |  \nC |D |E \nF |  |  '
+E       - H1|H2  |H3  
+E       ?      --   --
+E       + H1|H2|H3
+E       - --|----|----
+E       ?      --   --
+E       + --|--|--
+E       - A |B   |None
+E       + A |B |  
+E       - C |D   |E   
+E       ?      --   --
+E       + C |D |E 
+E       - F |None|None+ F |  |
+
+tests\test_tablib.py:1053: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_tablib.py::CSVTests::test_csv_import_set_ragged - Assertion...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 10 passed, 146 deselected in 2.16s

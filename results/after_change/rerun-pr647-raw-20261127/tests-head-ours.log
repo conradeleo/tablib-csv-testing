@@ -1,0 +1,83 @@
+...........................F...............................F............ [ 42%]
+...................F.................................................... [ 85%]
+...............F...sx.x.                                                 [100%]
+================================== FAILURES ===================================
+________ test_o1_import_matches_spec[C32-blank-header-line-with-data] _________
+
+text = '\na,b\n1,2\n', kwargs = {}, exp_headers = None
+exp_rows = [('a', 'b'), ('1', '2')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
+        dset = _import(text, **kwargs)
+>       assert dset.headers == exp_headers
+E       AssertionError: assert ['', ''] == None
+E        +  where ['', ''] = <dataset object>.headers
+
+..\..\..\..\tests\test_csv_matrix.py:168: AssertionError
+___ test_o2_export_then_reimport_is_stable[C32-blank-header-line-with-data] ___
+
+text = '\na,b\n1,2\n', kwargs = {}, exp_headers = None
+exp_rows = [('a', 'b'), ('1', '2')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o2_export_then_reimport_is_stable(text, kwargs, exp_headers, exp_rows):
+        first = _import(text, **kwargs)
+        delimiter = kwargs.get("delimiter", ",")
+        exported = first.export("csv", delimiter=delimiter)
+        second = _import(exported, headers=exp_headers is not None,
+                         delimiter=delimiter)
+>       assert _table(second) == _table(first)
+E       AssertionError: assert (None, [('', ..., ('1', '2')]) == (['', ''], [(..., ('1', '2')])
+E         
+E         At index 0 diff: None != ['', '']
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:188: AssertionError
+____ test_o3_agrees_with_reference_parser[C32-blank-header-line-with-data] ____
+
+text = '\na,b\n1,2\n', kwargs = {}, exp_headers = None
+exp_rows = [('a', 'b'), ('1', '2')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o3_agrees_with_reference_parser(text, kwargs, exp_headers, exp_rows):
+>       assert _table(_import(text, **kwargs)) == reference_import(text, **kwargs)
+E       AssertionError: assert (['', ''], [(..., ('1', '2')]) == (None, [('a',..., ('1', '2')])
+E         
+E         At index 0 diff: ['', ''] != None
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:222: AssertionError
+_ test_o4_headers_false_keeps_header_as_first_row[C32-blank-header-line-with-data] _
+
+text = '\na,b\n1,2\n'
+
+    @pytest.mark.parametrize("text", [c[1] for c in BODIES],
+                             ids=[c[0] for c in BODIES])
+    def test_o4_headers_false_keeps_header_as_first_row(text):
+        with_hdr = _import(text)
+        without = _import(text, headers=False)
+        assert without.headers is None
+        rows = [tuple(r) for r in without]
+        if with_hdr.headers is None:  # blank header line: nothing to move
+            assert rows == [tuple(r) for r in with_hdr]
+            return
+        if not rows:
+            return
+        # Header row becomes data row 0 (padding may widen it); data follows.
+>       assert rows[0][:len(with_hdr.headers)] == tuple(with_hdr.headers)
+E       AssertionError: assert ('a', 'b') == ('', '')
+E         
+E         At index 0 diff: 'a' != ''
+E         Use -v to get more diff
+
+..\..\..\..\tests\test_csv_matrix.py:257: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\tests\test_csv_matrix.py::test_o1_import_matches_spec[C32-blank-header-line-with-data]
+FAILED ..\..\..\..\tests\test_csv_matrix.py::test_o2_export_then_reimport_is_stable[C32-blank-header-line-with-data]
+FAILED ..\..\..\..\tests\test_csv_matrix.py::test_o3_agrees_with_reference_parser[C32-blank-header-line-with-data]
+FAILED ..\..\..\..\tests\test_csv_matrix.py::test_o4_headers_false_keeps_header_as_first_row[C32-blank-header-line-with-data]
+4 failed, 161 passed, 1 skipped, 2 xfailed in 1.70s

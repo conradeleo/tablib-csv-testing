@@ -17,7 +17,18 @@
 
 CSV「讀得進來」不等於「讀對了」。我們用**有明確權威來源的 oracle** 檢查匯入後的欄名與資料，以及「匯出再讀回」是否不變，並用**刻意植入錯誤（seeded faults）**量化補測前後能抓到的錯誤數。
 
-## 目前量測結果（Week 10，2026-11-11）
+## 2026-11-27 更新
+
+已修正驗證流程與 mutation runner 的假成功判定，並完成 Windows/Python 3.11 實跑。上游 188 passed、1 skipped；本專題 154 passed、13 skipped、1 xfailed；工具回歸測試 39 passed。排除等價 M3 後，手工 mutation 偵測率重現為 3/7 → 7/7。
+
+- 第一次接觸：閱讀 [整體專案報告](docs/project_report.md) 或 [HTML 閱讀版](docs/project_report.html)。
+- 本次修改與重現命令：[README_CHANGES](README_CHANGES.md)。
+- 最新證據：[mutation](results/mutation_20261127/report.md)、[PR 原始快照](results/after_change/rerun-pr647-raw-20261127/report.md)、[修補後](results/after_change/rerun-pr647-fixed-20261127/report.md)。
+- 交付準備：[upstream PR 草稿](docs/upstream_pr.md)、[Demo](docs/demo.md)。PR 尚未提交。
+
+以下 Week 10 結果與原交付物清單保留作歷史脈絡，不代表本次測試數或新的 upstream 接受狀態。
+
+## 歷史量測結果（Week 10，2026-11-11）
 
 | 指標 | 補測前（upstream 原有 19 個 CSV 測試） | 補測後（+ 本專題測試） |
 |---|---|---|
@@ -83,7 +94,7 @@ python after_change/ac.py all --label pr647 --head pull/647/merge  # machine-onl
 
 結果在 `results/after_change/<label>/report.md`。已執行：[PR #647](results/after_change/pr647/report.md)（READY，找到並修正 1 個 bug、1 個待維護者決定）、[植入錯誤 M1](results/after_change/m1/report.md)（BLOCKED）。
 
-CI：`.github/workflows/tests.yml` 在每次 push / PR 時於 Python 3.11 與 3.13 上跑上述三個步驟，並把 `results/` 上傳成 artifact；`.github/workflows/after-change.yml` 執行 Review → E2E → Report（BLOCKED 時失敗）。
+CI：`.github/workflows/tests.yml` 在每次 push / PR 時於 Python 3.11 與 3.13 上跑上述三個步驟，並把 `results/` 上傳成 artifact；`.github/workflows/after-change.yml` 執行 Review → E2E → Report（strict 模式在 BLOCKED 或 INCOMPLETE 時失敗）。
 
 ## 交付物對照（評分標準 Required Deliverables）
 

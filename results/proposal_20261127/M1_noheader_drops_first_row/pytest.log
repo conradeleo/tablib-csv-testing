@@ -1,0 +1,92 @@
+FFFF..                                                                   [100%]
+================================== FAILURES ===================================
+_______ test_csv_without_headers_keeps_first_record[1,Ann\n-expected0] ________
+
+text = '1,Ann\n', expected = [('1', 'Ann')]
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("1,Ann\n", [("1", "Ann")]),
+            ("1,Ann\n2,Bob\n", [("1", "Ann"), ("2", "Bob")]),
+            ("id,name\n1,Ann\n", [("id", "name"), ("1", "Ann")]),
+        ],
+    )
+    def test_csv_without_headers_keeps_first_record(text, expected):
+        data = tablib.import_set(text, format="csv", headers=False)
+        assert data.headers is None
+>       assert list(data) == expected
+E       AssertionError: assert [] == [('1', 'Ann')]
+E         
+E         Right contains one more item: ('1', 'Ann')
+E         Use -v to get more diff
+
+..\..\..\..\upstream\tests\test_csv_import_regressions.py:19: AssertionError
+____ test_csv_without_headers_keeps_first_record[1,Ann\n2,Bob\n-expected1] ____
+
+text = '1,Ann\n2,Bob\n', expected = [('1', 'Ann'), ('2', 'Bob')]
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("1,Ann\n", [("1", "Ann")]),
+            ("1,Ann\n2,Bob\n", [("1", "Ann"), ("2", "Bob")]),
+            ("id,name\n1,Ann\n", [("id", "name"), ("1", "Ann")]),
+        ],
+    )
+    def test_csv_without_headers_keeps_first_record(text, expected):
+        data = tablib.import_set(text, format="csv", headers=False)
+        assert data.headers is None
+>       assert list(data) == expected
+E       AssertionError: assert [('2', 'Bob')] == [('1', 'Ann'), ('2', 'Bob')]
+E         
+E         At index 0 diff: ('2', 'Bob') != ('1', 'Ann')
+E         Right contains one more item: ('2', 'Bob')
+E         Use -v to get more diff
+
+..\..\..\..\upstream\tests\test_csv_import_regressions.py:19: AssertionError
+___ test_csv_without_headers_keeps_first_record[id,name\n1,Ann\n-expected2] ___
+
+text = 'id,name\n1,Ann\n', expected = [('id', 'name'), ('1', 'Ann')]
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("1,Ann\n", [("1", "Ann")]),
+            ("1,Ann\n2,Bob\n", [("1", "Ann"), ("2", "Bob")]),
+            ("id,name\n1,Ann\n", [("id", "name"), ("1", "Ann")]),
+        ],
+    )
+    def test_csv_without_headers_keeps_first_record(text, expected):
+        data = tablib.import_set(text, format="csv", headers=False)
+        assert data.headers is None
+>       assert list(data) == expected
+E       AssertionError: assert [('1', 'Ann')] == [('id', 'name'), ('1', 'Ann')]
+E         
+E         At index 0 diff: ('1', 'Ann') != ('id', 'name')
+E         Right contains one more item: ('1', 'Ann')
+E         Use -v to get more diff
+
+..\..\..\..\upstream\tests\test_csv_import_regressions.py:19: AssertionError
+____________________ test_csv_skip_records_without_headers ____________________
+
+    def test_csv_skip_records_without_headers():
+        data = tablib.import_set(
+            "title\n\n1,Ann\n2,Bob\n",
+            format="csv", headers=False, skip_lines=2,
+        )
+        assert data.headers is None
+>       assert list(data) == [("1", "Ann"), ("2", "Bob")]
+E       AssertionError: assert [('2', 'Bob')] == [('1', 'Ann'), ('2', 'Bob')]
+E         
+E         At index 0 diff: ('2', 'Bob') != ('1', 'Ann')
+E         Right contains one more item: ('2', 'Bob')
+E         Use -v to get more diff
+
+..\..\..\..\upstream\tests\test_csv_import_regressions.py:28: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\upstream\tests\test_csv_import_regressions.py::test_csv_without_headers_keeps_first_record[1,Ann\n-expected0]
+FAILED ..\..\..\..\upstream\tests\test_csv_import_regressions.py::test_csv_without_headers_keeps_first_record[1,Ann\n2,Bob\n-expected1]
+FAILED ..\..\..\..\upstream\tests\test_csv_import_regressions.py::test_csv_without_headers_keeps_first_record[id,name\n1,Ann\n-expected2]
+FAILED ..\..\..\..\upstream\tests\test_csv_import_regressions.py::test_csv_skip_records_without_headers
+4 failed, 2 passed in 0.78s

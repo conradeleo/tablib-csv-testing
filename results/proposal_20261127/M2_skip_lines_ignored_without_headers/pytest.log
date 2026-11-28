@@ -1,0 +1,58 @@
+...F..                                                                   [100%]
+================================== FAILURES ===================================
+____________________ test_csv_skip_records_without_headers ____________________
+
+    def test_csv_skip_records_without_headers():
+>       data = tablib.import_set(
+            "title\n\n1,Ann\n2,Bob\n",
+            format="csv", headers=False, skip_lines=2,
+        )
+
+..\..\..\..\upstream\tests\test_csv_import_regressions.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tablib\core.py:957: in import_set
+    return Dataset().load(stream, format, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tablib\core.py:429: in load
+    fmt.import_set(self, stream, **kwargs)
+src\tablib\formats\_csv.py:54: in import_set
+    dset.append(row)
+src\tablib\core.py:487: in append
+    self.rpush(row, tags)
+src\tablib\core.py:473: in rpush
+    self.insert(self.height, row=row, tags=tags)
+src\tablib\core.py:461: in insert
+    self._validate(row)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <dataset object>, row = ['1', 'Ann'], col = None, safety = False
+
+    def _validate(self, row=None, col=None, safety=False):
+        """Assures size of every row in dataset is of proper proportions."""
+        if row:
+            if self.width:
+                is_valid = (
+                    len(row) == self.width or
+                    len(row) == (self.width - len(self._dynamic_columns))
+                )
+            else:
+                is_valid = True
+        elif col:
+            if len(col) < 1:
+                is_valid = True
+            else:
+                is_valid = (len(col) == self.height) if self.height else True
+        else:
+            is_valid = all(len(x) == self.width for x in self._data)
+    
+        if is_valid:
+            return True
+        else:
+            if not safety:
+>               raise InvalidDimensions
+E               tablib.exceptions.InvalidDimensions
+
+src\tablib\core.py:278: InvalidDimensions
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\upstream\tests\test_csv_import_regressions.py::test_csv_skip_records_without_headers
+1 failed, 5 passed in 0.81s

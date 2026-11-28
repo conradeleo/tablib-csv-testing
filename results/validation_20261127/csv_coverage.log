@@ -1,0 +1,38 @@
+...................                                                      [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.3-final-0 _______________
+
+Name                                   Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------------------
+src\tablib\__init__.py                     6      0      0      0   100%
+src\tablib\_vendor\__init__.py             0      0      0      0   100%
+src\tablib\_vendor\dbfpy\__init__.py       0      0      0      0   100%
+src\tablib\_vendor\dbfpy\dbf.py           96     96     20      0     0%
+src\tablib\_vendor\dbfpy\dbfnew.py        43     43      6      0     0%
+src\tablib\_vendor\dbfpy\fields.py       181    181     42      0     0%
+src\tablib\_vendor\dbfpy\header.py       101    101     22      0     0%
+src\tablib\_vendor\dbfpy\record.py        72     72     22      0     0%
+src\tablib\_vendor\dbfpy\utils.py         62     62     26      0     0%
+src\tablib\core.py                       445    243    174     18    38%
+src\tablib\exceptions.py                   6      0      0      0   100%
+src\tablib\formats\__init__.py            93     21     26      9    70%
+src\tablib\formats\_cli.py                11     11      2      0     0%
+src\tablib\formats\_csv.py                41      0     12      0   100%
+src\tablib\formats\_dbf.py                48     48     10      0     0%
+src\tablib\formats\_df.py                 28     28      6      0     0%
+src\tablib\formats\_html.py               90     90     36      0     0%
+src\tablib\formats\_jira.py               16     16      0      0     0%
+src\tablib\formats\_json.py               39     20      6      0    42%
+src\tablib\formats\_latex.py              44     44      8      0     0%
+src\tablib\formats\_ods.py               172    172     64      0     0%
+src\tablib\formats\_rst.py               124    124     42      0     0%
+src\tablib\formats\_sql.py                45     45     16      0     0%
+src\tablib\formats\_tsv.py                 5      0      0      0   100%
+src\tablib\formats\_xls.py               109    109     32      0     0%
+src\tablib\formats\_xlsx.py              117    117     46      0     0%
+src\tablib\formats\_yaml.py               33     33      4      0     0%
+src\tablib\utils.py                        8      3      4      1    50%
+------------------------------------------------------------------------
+TOTAL                                   2035   1679    626     28    16%
+Coverage JSON written to file C:\Users\User\Documents\Codex\2026-11-27\https-github-com-conradeleo-tablib-csv\work\project\results\validation_20261127\coverage.json
+19 passed, 146 deselected in 3.35s

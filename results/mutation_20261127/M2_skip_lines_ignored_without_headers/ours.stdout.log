@@ -1,0 +1,65 @@
+.....F
+================================== FAILURES ===================================
+______________ test_o1_import_matches_spec[C06-skip-2-no-header] ______________
+
+text = 'title\n\n1,Ann\n2,Bob\n', kwargs = {'skip_lines': 2, 'headers': False}
+exp_headers = None, exp_rows = [('1', 'Ann'), ('2', 'Bob')]
+
+    @pytest.mark.parametrize("text,kwargs,exp_headers,exp_rows",
+                             [c[1:] for c in CASES], ids=IDS)
+    def test_o1_import_matches_spec(text, kwargs, exp_headers, exp_rows):
+>       dset = _import(text, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\..\tests\test_csv_matrix.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\tests\test_csv_matrix.py:156: in _import
+    return tablib.import_set(text, format="csv", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tablib\core.py:957: in import_set
+    return Dataset().load(stream, format, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tablib\core.py:429: in load
+    fmt.import_set(self, stream, **kwargs)
+src\tablib\formats\_csv.py:54: in import_set
+    dset.append(row)
+src\tablib\core.py:487: in append
+    self.rpush(row, tags)
+src\tablib\core.py:473: in rpush
+    self.insert(self.height, row=row, tags=tags)
+src\tablib\core.py:461: in insert
+    self._validate(row)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <dataset object>, row = ['1', 'Ann'], col = None, safety = False
+
+    def _validate(self, row=None, col=None, safety=False):
+        """Assures size of every row in dataset is of proper proportions."""
+        if row:
+            if self.width:
+                is_valid = (
+                    len(row) == self.width or
+                    len(row) == (self.width - len(self._dynamic_columns))
+                )
+            else:
+                is_valid = True
+        elif col:
+            if len(col) < 1:
+                is_valid = True
+            else:
+                is_valid = (len(col) == self.height) if self.height else True
+        else:
+            is_valid = all(len(x) == self.width for x in self._data)
+    
+        if is_valid:
+            return True
+        else:
+            if not safety:
+>               raise InvalidDimensions
+E               tablib.exceptions.InvalidDimensions
+
+src\tablib\core.py:278: InvalidDimensions
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\tests\test_csv_matrix.py::test_o1_import_matches_spec[C06-skip-2-no-header]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 5 passed in 0.90s

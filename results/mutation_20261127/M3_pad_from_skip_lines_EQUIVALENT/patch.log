@@ -1,0 +1,4 @@
+git apply --check C:\Users\User\Documents\Codex\2026-11-27\https-github-com-conradeleo-tablib-csv\work\project\mutants\M3_pad_from_skip_lines_EQUIVALENT.patch
+
+git apply C:\Users\User\Documents\Codex\2026-11-27\https-github-com-conradeleo-tablib-csv\work\project\mutants\M3_pad_from_skip_lines_EQUIVALENT.patch
+

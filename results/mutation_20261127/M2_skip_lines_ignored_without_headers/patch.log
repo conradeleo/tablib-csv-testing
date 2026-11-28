@@ -1,0 +1,4 @@
+git apply --check C:\Users\User\Documents\Codex\2026-11-27\https-github-com-conradeleo-tablib-csv\work\project\mutants\M2_skip_lines_ignored_without_headers.patch
+
+git apply C:\Users\User\Documents\Codex\2026-11-27\https-github-com-conradeleo-tablib-csv\work\project\mutants\M2_skip_lines_ignored_without_headers.patch
+

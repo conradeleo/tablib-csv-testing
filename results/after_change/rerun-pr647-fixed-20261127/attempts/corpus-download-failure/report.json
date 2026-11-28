@@ -1,0 +1,8 @@
+{
+ "verdict": "INCOMPLETE",
+ "blocking": 0,
+ "incomplete_reasons": [
+  "e2e: required suites missing: spectrum",
+  "e2e: required check unavailable: csv_spectrum/*"
+ ]
+}

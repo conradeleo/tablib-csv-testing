@@ -1,0 +1,4 @@
+git apply --check C:\Users\User\Documents\Codex\2026-11-27\https-github-com-conradeleo-tablib-csv\work\project\mutants\M8_no_padding_after_skip.patch
+
+git apply C:\Users\User\Documents\Codex\2026-11-27\https-github-com-conradeleo-tablib-csv\work\project\mutants\M8_no_padding_after_skip.patch
+
