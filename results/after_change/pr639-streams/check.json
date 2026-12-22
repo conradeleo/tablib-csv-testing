@@ -1,0 +1,33 @@
+{
+ "build": true,
+ "failed_tests": [],
+ "status": "pass",
+ "head_sha": "e860e4f699473e7934fffa9d879670e0e29cc9f7",
+ "dirty": false,
+ "suite_errors": [],
+ "suites": {
+  "upstream": {
+   "status": "pass",
+   "exit_code": 0,
+   "collected": 192,
+   "executed": 191,
+   "failed": 0,
+   "reason": "",
+   "log": "...s................................................................ [ 35%]\n..................................................................... [ 71%]\n.......................................................                  [100%]\n191 passed, 1 skipped, 7 subtests passed in 7.08s\n"
+  },
+  "ours": {
+   "status": "pass",
+   "exit_code": 0,
+   "collected": 172,
+   "executed": 158,
+   "failed": 0,
+   "reason": "",
+   "log": "............................ssss............................ssss........ [ 41%]\n....................ssss................................................ [ 83%]\n....................s.x.....                                             [100%]\n158 passed, 13 skipped, 1 xfailed in 0.51s\n"
+  }
+ },
+ "identity": {
+  "base_tree": "edb00d8dcea031f3b70216ecb5bd58b5e9a4d649",
+  "head_tree": "18156e2ea5e564a859d9e25bd5ed93a138d7c676",
+  "tests_sha256": "ee22d201ba520110a867598f363e4c4af8ca2247f7ded9a9f690504372bd0b30"
+ }
+}

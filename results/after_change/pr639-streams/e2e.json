@@ -1,0 +1,425 @@
+{
+ "mode": "minimal",
+ "platform": "Linux-6.8.0-79-generic-x86_64-with-glibc2.35",
+ "platform_system": "Linux",
+ "python": "3.13.18",
+ "checks": [
+  {
+   "id": "downstream/D1-import-header-quoted-unicode",
+   "suite": "downstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "downstream/D2-import-short-row",
+   "suite": "downstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "downstream/D3-import-trailing-comma-row",
+   "suite": "downstream",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "InvalidDimensions: ",
+   "detail_head": "InvalidDimensions: "
+  },
+  {
+   "id": "downstream/D4-import-crlf-blank-lines",
+   "suite": "downstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "downstream/D5-export-roundtrip",
+   "suite": "downstream",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "pollock/file_double_trailing_newline",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_escape_char_0x5C",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "cell agreement 99.9%; rows 83/83; width 9",
+   "detail_head": "cell agreement 99.9%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_field_delimiter_0x2C_0x20",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "TypeError: \"delimiter\" must be a 1-character string",
+   "detail_head": "TypeError: \"delimiter\" must be a 1-character string"
+  },
+  {
+   "id": "pollock/file_field_delimiter_0x3B",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_field_delimiter_0x9",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_header_multirow_2",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "cell agreement 13.5%; rows 84/83; width 9",
+   "detail_head": "cell agreement 13.5%; rows 84/83; width 9"
+  },
+  {
+   "id": "pollock/file_header_only",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 0/0; width 9",
+   "detail_head": "cell agreement 100.0%; rows 0/0; width 9"
+  },
+  {
+   "id": "pollock/file_multitable_same",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "cell agreement 50.3%; rows 166/83; width 9",
+   "detail_head": "cell agreement 50.3%; rows 166/83; width 9"
+  },
+  {
+   "id": "pollock/file_no_header",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_no_payload",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 0.0%; rows 0/0; width 0",
+   "detail_head": "cell agreement 0.0%; rows 0/0; width 0"
+  },
+  {
+   "id": "pollock/file_no_trailing_newline",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_one_data_row",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 1/1; width 9",
+   "detail_head": "cell agreement 100.0%; rows 1/1; width 9"
+  },
+  {
+   "id": "pollock/file_preamble",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_quotation_char_0x27",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "InvalidDimensions: ",
+   "detail_head": "InvalidDimensions: "
+  },
+  {
+   "id": "pollock/file_record_delimiter_0xA",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/file_record_delimiter_0xD",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/row_extra_quote1_col3",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "cell agreement 99.3%; rows 83/83; width 9",
+   "detail_head": "cell agreement 99.3%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/row_field_delimiter_5_0x20",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "cell agreement 98.9%; rows 83/83; width 9",
+   "detail_head": "cell agreement 98.9%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/row_less_sep_row0_col1",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "InvalidDimensions: ",
+   "detail_head": "InvalidDimensions: "
+  },
+  {
+   "id": "pollock/row_less_sep_row5_col8",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "pollock/row_more_sep_row0_col1",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "cell agreement 89.0%; rows 83/83; width 10",
+   "detail_head": "cell agreement 89.0%; rows 83/83; width 10"
+  },
+  {
+   "id": "pollock/row_more_sep_row5_col1",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "InvalidDimensions: ",
+   "detail_head": "InvalidDimensions: "
+  },
+  {
+   "id": "pollock/row_more_sep_row5_col8",
+   "suite": "pollock",
+   "base": false,
+   "head": false,
+   "status": "preexisting",
+   "note": "",
+   "detail_base": "InvalidDimensions: ",
+   "detail_head": "InvalidDimensions: "
+  },
+  {
+   "id": "pollock/source",
+   "suite": "pollock",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "cell agreement 100.0%; rows 83/83; width 9",
+   "detail_head": "cell agreement 100.0%; rows 83/83; width 9"
+  },
+  {
+   "id": "spectrum/comma_in_quotes",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/empty",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/empty_crlf",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/escaped_quotes",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/json",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/location_coordinates",
+   "suite": "spectrum",
+   "base": null,
+   "head": null,
+   "status": "not_run",
+   "note": "",
+   "detail_base": "corpus defect: expected JSON is a single object and its phone number (1234567890) differs from the CSV (2095257564)",
+   "detail_head": "corpus defect: expected JSON is a single object and its phone number (1234567890) differs from the CSV (2095257564)"
+  },
+  {
+   "id": "spectrum/newlines",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/newlines_crlf",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/quotes_and_newlines",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/simple",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/simple_crlf",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  },
+  {
+   "id": "spectrum/utf8",
+   "suite": "spectrum",
+   "base": true,
+   "head": true,
+   "status": "pass",
+   "note": "",
+   "detail_base": "",
+   "detail_head": ""
+  }
+ ],
+ "identity": {
+  "base_tree": "edb00d8dcea031f3b70216ecb5bd58b5e9a4d649",
+  "head_tree": "18156e2ea5e564a859d9e25bd5ed93a138d7c676",
+  "tests_sha256": "ee22d201ba520110a867598f363e4c4af8ca2247f7ded9a9f690504372bd0b30"
+ },
+ "runner_complete": true,
+ "dirty": false
+}
