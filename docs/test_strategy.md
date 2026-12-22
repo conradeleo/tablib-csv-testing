@@ -10,7 +10,7 @@
 | 參數 | `headers`、`skip_lines`、`delimiter`，以及 csv 模組本身的引號/換行規則 | `na_filter`（open PR #725 新增中）、編碼（tablib 接收的是 `str`） |
 | 性質 | 欄名正確、資料不漏列、不錯位、匯出再讀回不變 | 效能、型別推斷（CSV 一律是字串） |
 
-**規格來源（test basis）**：tablib 文件中 `headers` / `skip_lines` 的說明、upstream 既有測試所表達的行為（例如 ragged 列補空字串）、Python `csv` 模組文件，以及 RFC 4180 的引號規則。規格沒有寫清楚的行為（例如 UTF‑8 BOM）不寫成斷言，而列入 `findings.md` 向維護者確認。
+**規格來源（test basis）**為 tablib 文件中 `headers` / `skip_lines` 的說明、upstream 既有測試所表達的行為（例如 ragged 列補空字串）、Python `csv` 模組文件，以及 RFC 4180 的引號規則。規格未定的行為記錄在 `findings.md`。Issue #5 用 `characterization` 標記觀察到的結果，建議契約與後續決策見 [F11](findings.md#f11--csv-skip_lines-的負數與布林值issue-5)。
 
 ## 2. 等價類劃分（Equivalence Partitioning）
 
@@ -19,7 +19,7 @@
 | 維度 | 等價類 | 代表案例 |
 |---|---|---|
 | D1 `headers` | V1a `True`（預設）｜V1b `False` | C01 / C02 |
-| D2 `skip_lines` | V2a `0`｜V2b `1..n-1`（還有內容）｜V2c `≥ n`（全部略過）｜V2d 略過區含跨行引號欄位 | C01 / C05, C06 / C22, C23 / Q4 tests |
+| D2 `skip_lines` | V2a `0`｜V2b `1..n-1`（還有內容）｜V2c `≥ n`（全部略過）｜V2d 略過區含跨行引號欄位｜待定：負整數與 `bool` | C01 / C05, C06 / C22, C23 / Q4、Issue #5 |
 | D3 列長度 vs 表寬 | V3a 相等｜V3b 較短（補 `''`）｜I3c 較長（`InvalidDimensions`） | C01 / C07, C09 / characterization |
 | D4 空紀錄 | V4a 空行（整列丟棄）｜V4b 欄位全空的列 `,`（保留） | C10 / C11 |
 | D5 欄位內容 | 一般文字｜含分隔符｜含換行｜含跳脫引號｜前後空白｜Unicode｜空字串 | C01 / C12 / C13 / C14 / C18 / C19 / C20 |
@@ -34,7 +34,7 @@
 
 | 邊界 | 取值 | 案例 | 為什麼重要 |
 |---|---|---|---|
-| `skip_lines` 與檔案行數 n | 0、1、2、n、n+3 | C01、C05、C06、C22、C23 | 迴圈用 `i < skip_lines` / `i == skip_lines` 判斷，off‑by‑one 會讓欄名或第一筆資料錯位 |
+| `skip_lines` 與 CSV 紀錄數 n | -3、-1、0、1、2、n、n+1、n+3、`False`、`True` | C01、C05、C06、C22、C23、Q4、Issue #5 | 臨界值可能讓欄名或第一筆資料錯位。引號內換行讓實體行數與紀錄數不同 |
 | 列長度 vs 表寬 w | w‑2、w‑1、w、w+1 | C08、C07、C01、characterization | `len(row) < dset.width` 是補齊條件 |
 | 表寬 | 1 欄、2 欄、3 欄 | C20/C25、C01、C07 | 單欄 + 空值時，csv 會寫出 `""`；寫錯成空行就會在讀回時被丟掉 |
 | 資料列數 | 0、1、2+ | C04、C03、C01 | `headers=False` 時「第一列」同時是寬度來源與第一筆資料 |
@@ -91,4 +91,4 @@ upstream `CSVTests` 中 `test_csv_import_set`、`_semicolons`、`_with_spaces`�
 1. 對未修改的 tablib 全部通過（Python 3.11–3.15，upstream CI 矩陣）。
 2. 非 equivalent 的植入錯誤 100 % 被殺死；equivalent 者附理由。
 3. R ≥ 6 的風險皆有對應案例與植入錯誤。
-4. 不對規格未定的行為下斷言。
+4. 規格未定的行為用明確的 characterization 或 xfail 記錄，並在 findings 說明觀察值及待確認的契約。

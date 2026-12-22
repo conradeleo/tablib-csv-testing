@@ -70,3 +70,31 @@ W14 送 PR 前必須重做此表。
 
 Q2、Q3 的狀態：若 #647 合併即解決；我們的測試已改為依 tablib 實際行為自動選擇規格（`requires_widest_row` / `requires_wider_rejected`），在兩種版本上都有效。
 
+## F11 — CSV `skip_lines` 的負數與布林值（Issue #5）
+
+2026-12-22 用 Python 3.13.18 分別執行專題基準 [`b6a75dc`](https://github.com/jazzband/tablib/commit/b6a75dcbe01cc42b3fd45ae5005901e2639fa7a7) 與當日 `master` [`b5181e1`](https://github.com/jazzband/tablib/commit/b5181e1f0932b1ef7d424a9a91de2af896162047)。兩個版本的 CSV 匯入實作、文件說明和既有 `skip_lines` 測試相同。以 `tablib.import_set("a,b\n1,2\n", format="csv", skip_lines=n)` 重現，使用預設 `headers=True`。
+
+| `n` | `dataset.headers` | `list(dataset)` |
+|---|---|---|
+| `-1`、`-3` | `None` | `[("a", "b"), ("1", "2")]` |
+| `0`、`False` | `["a", "b"]` | `[("1", "2")]` |
+| `1`、`True` | `["1", "2"]` | `[]` |
+| `2`（剛好跳完）、`3`（超過輸入） | `None` | `[]` |
+
+匯入迴圈從 0 編號。負數讓「略過紀錄」和「設定欄名」的判斷都不成立，因此原本的欄名變成資料。使用 `headers=False` 時，負數和 0 在此範例皆保留兩筆資料及 `headers=None`。布林值目前參與整數比較，因此 `False` 等同 0、`True` 等同 1。呼叫端誤傳 `True` 時，原本的第一筆可直接被略過。[Python `bool` 文件](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)
+
+`'"Report generated\nby system X",metadata\nid,name\n1,Ann\n'` 有四個實體行、三筆 CSV 紀錄。設定 `skip_lines=1` 會跳過包含引號內換行的整筆前置紀錄，得到欄名 `['id', 'name']` 和一筆資料 `('1', 'Ann')`。設定 `skip_lines=2` 則把 `['1', 'Ann']` 當欄名。計數單位應在文件寫明，讓使用者可以預測哪筆紀錄會成為欄名。[Python `csv.reader` 文件](https://docs.python.org/3/library/csv.html#csv.csvreader.line_num)
+
+### 建議的 CSV API 契約，待確認
+
+- 接受非負的整數紀錄數，預設為 0。計算 `csv.reader` 產生的紀錄，包含解析出的空紀錄。`headers=True` 時從略過後的位置取欄名，`headers=False` 時保留剩餘資料。剛好跳完或超過紀錄數時回傳空表。
+- 負整數建議拋 `ValueError`，讓設定錯誤及早被發現。正規化為 0 可以繼續匯入，但會隱藏輸入錯誤，且會改變現有負數的欄名結果。維持現況能相容既有依賴，但有欄名靜默變成資料的風險。
+- `bool` 建議拋 `TypeError`，避免旗標意外跳過一筆。若相容性優先，可明確記載 `False=0` 和 `True=1`，呼叫端也可直接傳入對應整數。接受哪些整數類型（例如 `IntEnum` 或支援 `__index__` 的物件）仍待決定。
+
+### 測試依據、上游比對與限制
+
+- `tests/test_csv_matrix.py` 用手寫欄名與資料列比對整數邊界，另以標準函式庫 `csv.reader` 的獨立切片模型交叉驗證。O3 切片僅接受非負的內建 `int`，避免 Python 的負索引切片被誤用來解讀 `skip_lines`。兩個實作皆使用 `csv.reader`，因此共享的解析問題超出此比對的範圍。
+- 負數、布林值和 Q4 的紀錄計數皆以 `characterization` 標記。負數的預期欄名和列是手寫觀察值，並與無欄名、零跳過的參考結果比對。布林值則以對應整數的參考結果作為 oracle。若日後確認拒絕或正規化的規格，應用對應的 regression test 取代相關 characterization。既有 Q4 的 strict xfail 記錄依實體行數傳參數會得到錯位欄名的情境。
+- 2026-12-22 搜尋上游 Issue／PR 的 `"skip_lines"`、`"skip lines"`、`"skip_lines" "negative"`、`"skip_lines" "bool"`、`"negative" "CSV"` 與 `"multiline" "skip"`。未找到專門處理負數或確認布林值契約的項目。原始功能 PR 的 CSV 測試以 `skip_lines=2` 驗證欄名，型別註記 PR 提議 `int`，紀錄計數 PR 已提出跨行引號欄位的文件與測試。搜尋結果可能受索引範圍影響。[原始需求 #496](https://github.com/jazzband/tablib/issues/496)、[功能 PR #497](https://github.com/jazzband/tablib/pull/497)、[型別註記 PR #642](https://github.com/jazzband/tablib/pull/642)、[紀錄計數 PR #775](https://github.com/jazzband/tablib/pull/775)
+- 驗證範圍是 `tablib.import_set(..., format="csv")` 的文字輸入。其他格式、任意類數值物件及不同輸入介面的相容性仍待驗證。組內 PR 記錄的是測試設計與目前行為，建議契約仍待小組及上游確認。
+
