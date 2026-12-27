@@ -1,0 +1,22 @@
+[
+  {
+    "finding": "M-COR-1",
+    "action": "Restore the starting cursor or replay the complete input.",
+    "status": "fixed"
+  },
+  {
+    "finding": "M-COR-2",
+    "action": "Restore the starting cursor or replay the complete input.",
+    "status": "fixed"
+  },
+  {
+    "finding": "M-COR-3",
+    "action": "Restore the starting cursor or replay the complete input.",
+    "status": "fixed"
+  },
+  {
+    "finding": "M-COR-4",
+    "action": "Restore the starting cursor or replay the complete input.",
+    "status": "fixed"
+  }
+]

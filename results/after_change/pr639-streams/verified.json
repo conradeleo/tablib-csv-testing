@@ -1,0 +1,262 @@
+[
+ {
+  "id": "M-COR-1",
+  "reviewer": "machine",
+  "category": "correctness",
+  "severity": "high",
+  "claim": "check regressed on head: ours::test_csv_streams::test_csv_import_from_nonseekable_stream[no-seek-method]",
+  "repro": {
+   "kind": "check",
+   "check": "ours::test_csv_streams::test_csv_import_from_nonseekable_stream[no-seek-method]"
+  },
+  "verifier": "none",
+  "verifier_reason": "",
+  "repro_head": false,
+  "repro_base": true,
+  "repro_log": "from evidence: False",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-COR-2",
+  "reviewer": "machine",
+  "category": "correctness",
+  "severity": "high",
+  "claim": "check regressed on head: ours::test_csv_streams::test_csv_import_from_nonseekable_stream[seek-raises]",
+  "repro": {
+   "kind": "check",
+   "check": "ours::test_csv_streams::test_csv_import_from_nonseekable_stream[seek-raises]"
+  },
+  "verifier": "none",
+  "verifier_reason": "",
+  "repro_head": false,
+  "repro_base": true,
+  "repro_log": "from evidence: False",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-COR-3",
+  "reviewer": "machine",
+  "category": "correctness",
+  "severity": "high",
+  "claim": "check regressed on head: ours::test_csv_streams::test_csv_import_preserves_text_past_sniffer_sample",
+  "repro": {
+   "kind": "check",
+   "check": "ours::test_csv_streams::test_csv_import_preserves_text_past_sniffer_sample"
+  },
+  "verifier": "none",
+  "verifier_reason": "",
+  "repro_head": false,
+  "repro_base": true,
+  "repro_log": "from evidence: False",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-COR-4",
+  "reviewer": "machine",
+  "category": "correctness",
+  "severity": "high",
+  "claim": "check regressed on head: ours::test_csv_streams::test_csv_import_starts_at_current_position",
+  "repro": {
+   "kind": "check",
+   "check": "ours::test_csv_streams::test_csv_import_starts_at_current_position"
+  },
+  "verifier": "none",
+  "verifier_reason": "",
+  "repro_head": false,
+  "repro_base": true,
+  "repro_log": "from evidence: False",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-CMP-5",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.import_set",
+  "evidence": "-            sample = in_stream.read(2048)\n+            sample = in_stream.read(None)",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_9",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-6",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.import_set",
+  "evidence": "-            sample = in_stream.read(2048)\n+            sample = in_stream.read(2049)",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_10",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-7",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.import_set",
+  "evidence": "-                raise csv.Error(\"unlikely delimiter detected, falling back\")\n+                raise csv.Error(None)",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_14",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-8",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.import_set",
+  "evidence": "-                raise csv.Error(\"unlikely delimiter detected, falling back\")\n+                raise csv.Error(\"XXunlikely delimiter detected, falling backXX\")",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_15",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-9",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.import_set",
+  "evidence": "-                raise csv.Error(\"unlikely delimiter detected, falling back\")\n+                raise csv.Error(\"UNLIKELY DELIMITER DETECTED, FALLING BACK\")",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_16",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-10",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.import_set",
+  "evidence": "-    kwargs.setdefault('delimiter', cls.DEFAULT_DELIMITER)\n+    kwargs.setdefault('delimiter', None)",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_32",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-11",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.import_set",
+  "evidence": "-    kwargs.setdefault('delimiter', cls.DEFAULT_DELIMITER)\n+    kwargs.setdefault('delimiter', )",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁimport_set__mutmut_34",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-12",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-        if delimiter is None:\n+        if delimiter is not None:",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_1",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-13",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-            common = ',;:|'\n+            common = 'XX,;:|XX'",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_3",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-14",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-            sniff_delimiters = (\n-                common if cls.DEFAULT_DELIMITER in common\n-                else cls.DEFAULT_DELIMITER\n-            )\n+            sniff_delimiters = None",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_4",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-15",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-                common if cls.DEFAULT_DELIMITER in common\n+                common if (cls.DEFAULT_DELIMITER in common) or True",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_6",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-16",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-            sniff_delimiters = delimiter\n+            sniff_delimiters = None",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_8",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-17",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=sniff_delimiters)\n+        csv.Sniffer().sniff(stream.read(2048), delimiters=None)",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_10",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-18",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=sniff_delimiters)\n+        csv.Sniffer().sniff(stream.read(2048), )",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_12",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-19",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=sniff_delimiters)\n+        csv.Sniffer().sniff(stream.read(None), delimiters=sniff_delimiters)",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_13",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ },
+ {
+  "id": "M-CMP-20",
+  "reviewer": "machine",
+  "category": "completeness",
+  "severity": "medium",
+  "claim": "surviving mutant in changed function CSVFormat.detect",
+  "evidence": "-        csv.Sniffer().sniff(stream.read(2048), delimiters=sniff_delimiters)\n+        csv.Sniffer().sniff(stream.read(2049), delimiters=sniff_delimiters)",
+  "mutant": "tablib.formats._csv.xǁCSVFormatǁdetect__mutmut_14",
+  "verifier": "none",
+  "verifier_reason": "",
+  "status": "advisory"
+ }
+]
