@@ -204,7 +204,11 @@ def reference_import(text, headers=True, skip_lines=0, delimiter=","):
     no headers), drop empty records, pad every row - and the header - with ''
     up to the widest row. On master the widest row is never wider than the
     header or first row (wider input raises), so one rule covers both.
+
+    The reference slice models non-negative built-in integer counts only.
     """
+    if type(skip_lines) is not int or skip_lines < 0:
+        raise ValueError("reference_import requires a non-negative built-in integer count")
     records = list(csv.reader(io.StringIO(text), delimiter=delimiter))
     records = records[skip_lines:]
     hdr = (records.pop(0) or None) if headers and records else None
@@ -281,20 +285,52 @@ def test_padded_headers_keep_every_value_in_dict():
     assert sorted(row.values()) == ["A", "B", "C"]
 
 
-# ------------------------------------------------ Q4: skip_lines semantics
-# docs/formats.rst: skip_lines is "the number of lines that should be skipped".
-# import_set counts CSV *records*: a quoted field spanning two physical lines
-# is one record. A user who counts lines in an editor passes 2 here and
-# silently gets the first data row as headers and no data.
-MULTILINE_PREAMBLE = '"Report generated\nby system X"\nid,name\n1,Ann\n'
+# ------------------------------------------ Q4 / Issue #5: skip_lines
+MULTILINE_PREAMBLE = '"Report generated\nby system X",metadata\nid,name\n1,Ann\n'
 
 
 @pytest.mark.characterization
-def test_skip_lines_counts_csv_records_not_physical_lines():
-    assert _table(_import(MULTILINE_PREAMBLE, skip_lines=1)) == (["id", "name"], [("1", "Ann")])
+@pytest.mark.parametrize(
+    "skip_lines,headers,expected",
+    [
+        pytest.param(0, True, (["Report generated\nby system X", "metadata"],
+                               [("id", "name"), ("1", "Ann")]), id="zero"),
+        pytest.param(1, True, (["id", "name"], [("1", "Ann")]), id="one-record"),
+        pytest.param(1, False, (None, [("id", "name"), ("1", "Ann")]), id="no-headers"),
+        pytest.param(2, True, (["1", "Ann"], []), id="two-records"),
+        pytest.param(3, True, (None, []), id="all-records"),
+        pytest.param(4, True, (None, []), id="beyond-records"),
+    ],
+)
+def test_skip_lines_counts_csv_records(skip_lines, headers, expected):
+    # Three parsed records span four physical lines.
+    assert reference_import(MULTILINE_PREAMBLE, headers=headers, skip_lines=skip_lines) == expected
+    assert _table(_import(MULTILINE_PREAMBLE, headers=headers, skip_lines=skip_lines)) == expected
 
 
-@pytest.mark.xfail(strict=True, reason="Q4: docs say skip_lines counts lines; "
-                   "import_set counts CSV records, so the header is lost")
-def test_skip_lines_counts_physical_lines_as_documented():
+@pytest.mark.xfail(strict=True, reason="Q4: interpreting the docs' 'lines' as physical lines "
+                   "selects the wrong header because import_set counts CSV records")
+def test_skip_lines_with_physical_line_count():
     assert _table(_import(MULTILINE_PREAMBLE, skip_lines=2)) == (["id", "name"], [("1", "Ann")])
+
+
+SKIP_LINES_SAMPLE = "a,b\n1,2\n"
+
+
+@pytest.mark.characterization
+@pytest.mark.parametrize("skip_lines", [-1, -3])
+@pytest.mark.parametrize("headers", [True, False], ids=["headers", "no-headers"])
+def test_negative_skip_lines_currently_keep_every_record_without_headers(skip_lines, headers):
+    # Issue #5 documents the silent loss of the header role. A deliberate
+    # upstream decision to reject or normalize negatives should revisit this test.
+    expected = (None, [("a", "b"), ("1", "2")])
+    assert reference_import(SKIP_LINES_SAMPLE, headers=False) == expected
+    assert _table(_import(SKIP_LINES_SAMPLE, headers=headers, skip_lines=skip_lines)) == expected
+
+
+@pytest.mark.characterization
+@pytest.mark.parametrize("skip_lines,integer_count", [(False, 0), (True, 1)])
+def test_boolean_skip_lines_currently_follow_integer_counts(skip_lines, integer_count):
+    # The integer oracle captures today's bool-as-int behavior for Issue #5.
+    expected = reference_import(SKIP_LINES_SAMPLE, skip_lines=integer_count)
+    assert _table(_import(SKIP_LINES_SAMPLE, skip_lines=skip_lines)) == expected
